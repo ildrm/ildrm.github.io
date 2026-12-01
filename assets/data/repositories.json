@@ -50,6 +50,14 @@
       "archived": false
     },
     {
+      "name": "ascii-studio",
+      "url": "https://github.com/ildrm/ascii-studio",
+      "description": "Next-gen browser-native ASCII art generator, video-to-ASCII converter, 750+ animated art library, 3D lighting, and Model Context Protocol (MCP) server.",
+      "language": null,
+      "fork": true,
+      "archived": false
+    },
+    {
       "name": "asset-token",
       "url": "https://github.com/ildrm/asset-token",
       "description": "Generic asset tokenization and digital asset management platform for registering assets, ownership units, rights, restrictions, offerings, transfers, portfolios, custody, valuations, distributions, and compliance. Built for tokenized real-world assets, digital assets, investment products, and programmable ownership.",
