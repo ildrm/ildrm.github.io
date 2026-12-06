@@ -1,0 +1,18 @@
+{
+  "html-voice-to-voice": "Browser demo that records microphone audio, transcribes it, and plays spoken AI responses using OpenAI APIs.",
+  "ildrm.github.io": "Static engineering portfolio with selected work, career history, and a searchable GitHub repository archive.",
+  "microservice-js": "Node.js and Express microservice demo with an API gateway and a MySQL-backed wallet service.",
+  "mui-php-form-builder": "PHP form builder with Material UI styling, autocomplete, and right-to-left layouts for Persian.",
+  "multi-dropdown-select-v1": "React and TypeScript demo of a searchable multi-select dropdown that lets users create custom options.",
+  "multi-dropdown-select-v2": "React and TypeScript demo of a searchable multi-select dropdown that lets users create custom options.",
+  "n8n-chat-ui": "English and Persian browser chat interfaces for n8n webhooks, with Markdown responses and an example Ollama workflow.",
+  "overreacted": "Next.js blog prototype with a post list and light and dark themes.",
+  "persian-crypto-scraper": "Dockerized PHP service that collects cryptocurrency prices from Iranian exchanges and documents its API with Swagger.",
+  "php-security": "PHP request protection library with rate limiting, IP filtering, CSRF protection, and logging.",
+  "PrestaShop-to-WooCommerce": "Python migration utility that generates WooCommerce SQL for PrestaShop customers, product categories, variations, and orders, with support for WooCommerce high-performance order storage.",
+  "react-divar": "Persian classifieds interface built with React, Material UI, and React Query.",
+  "servex-storage": "PHP file storage library with support for local storage and an experimental IPFS adapter.",
+  "servex-warehouse": "PHP service for consolidating data from multiple databases and exposing reports through an API.",
+  "test-timetracker": "PHP time tracking prototype with a browser timer, project selection, and a dashboard for time records.",
+  "wordpress-helanak-kids-theme": "Bilingual WooCommerce theme and companion plugin with accessible shopping interactions, catalog filters, and product and shipping metadata."
+}

@@ -11,7 +11,7 @@ The homepage targets identity and positioning. Projects and Experience provide s
 
 ## Content provenance and maintenance
 
-- Repository names, URLs, descriptions, languages, fork status, and archive totals come from the GitHub public user API. The daily workflow renders them into HTML.
+- Repository metadata and archive totals come from the GitHub public user API. The daily workflow renders the archive with featured summaries and curated descriptions for some projects with blank GitHub descriptions.
 - The archive filters by text, primary language, and original/fork status. Repository topics are inconsistent across the account, so no automated category labels are inferred from names.
 - Featured order and summaries are editorial choices in `assets/data/featured-projects.json`. Every configured slug must resolve to a public, original repository in the snapshot.
 - Career dates, employer names, education, and publication titles are preserved from the existing site. The available material did not provide public publication URLs, so titles remain unlinked.

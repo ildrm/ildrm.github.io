@@ -4,7 +4,9 @@ The canonical site is `https://ildrm.com`. GitHub Pages deploys the static files
 
 ## Repository content
 
-`assets/data/repositories.json` is the normalized public GitHub repository snapshot. `assets/data/featured-projects.json` sets the order and portfolio-specific summaries of original featured work. Edit the latter to curate projects, then run:
+`assets/data/repositories.json` is the normalized public GitHub repository snapshot. `assets/data/featured-projects.json` sets the order and summaries of featured work. The same summaries appear in the archive. `assets/data/repository-summaries.json` supplies descriptions for additional projects whose GitHub descriptions are blank.
+
+After editing either set of summaries, regenerate the pages.
 
 ```sh
 node scripts/update-repositories.mjs --offline

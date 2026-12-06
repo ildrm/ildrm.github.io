@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const pages = ['/', '/projects.html', '/experience.html', '/contact.html', '/404.html'];
 const repositories = JSON.parse(readFileSync(new URL('../assets/data/repositories.json', import.meta.url), 'utf8')).repositories;
+const featured = JSON.parse(readFileSync(new URL('../assets/data/featured-projects.json', import.meta.url), 'utf8'));
 
 for (const path of pages) {
   test(`${path} renders and passes axe`, async ({ page }) => {
@@ -84,6 +85,10 @@ test('repository filters, sort, and empty state work', async ({ page }) => {
   await page.goto('/projects.html');
   const rows = page.locator('.repo-row');
   await expect(rows).toHaveCount(repositories.length);
+  for (const project of featured) {
+    const repositoryLink = `a[href="https://github.com/ildrm/${project.slug}"]`;
+    await expect(rows.filter({ has: page.locator(repositoryLink) }).locator('.repo-summary')).toHaveText(project.summary);
+  }
   await page.locator('#repo-search').fill('doris-jalali-date');
   await expect(rows.filter({ visible: true })).toHaveCount(1);
   await page.locator('#repo-search').fill('a-query-with-no-results');

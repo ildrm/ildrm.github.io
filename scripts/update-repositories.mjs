@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dataPath = resolve(root, 'assets/data/repositories.json');
 const featuredPath = resolve(root, 'assets/data/featured-projects.json');
+const summariesPath = resolve(root, 'assets/data/repository-summaries.json');
 const user = 'ildrm';
 const offline = process.argv.includes('--offline');
 const check = process.argv.includes('--check');
@@ -80,7 +81,7 @@ function card(repository, selection) {
         </article>`;
 }
 
-function featuredSection(repositories, selections, home) {
+function featuredSection(repositories, selections, summaries, home) {
   const byName = new Map(repositories.map(repository => [repository.name.toLowerCase(), repository]));
   const picks = selections.map(selection => {
     const repository = byName.get(selection.slug.toLowerCase());
@@ -98,11 +99,13 @@ function featuredSection(repositories, selections, home) {
       <div class="fig-grid featured-grid">\n${cards}\n      </div>
     </section>`;
 
+  const featuredSummaries = new Map(picks.map(({ repository, selection }) => [repository.name, selection.summary]));
   const originalCount = repositories.filter(repository => !repository.fork).length;
   const languages = [...new Set(repositories.map(repository => repository.language || 'Not specified'))].sort((a, b) => a.localeCompare(b));
   const rows = repositories.map(repository => {
     const kind = repository.fork ? 'fork' : 'original';
-    const description = repository.description || 'No description provided on GitHub.';
+    const description = featuredSummaries.get(repository.name) ||
+      repository.description || summaries.get(repository.name) || 'No description provided on GitHub.';
     return `        <li class="repo-row" data-language="${escapeHtml((repository.language || 'Not specified').toLowerCase())}" data-status="${kind}">
           <div class="repo-text"><a class="repo-name" href="${escapeHtml(repository.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repository.name)}</a><span class="repo-summary">${escapeHtml(description)}</span></div>
           <span class="repo-language">${escapeHtml(repository.language || 'Not specified')}</span>
@@ -136,12 +139,13 @@ const repositories = offline
 if (!Array.isArray(repositories) || !repositories.length) throw new Error('No repositories are available to render.');
 const selections = JSON.parse(await readFile(featuredPath, 'utf8'));
 if (!Array.isArray(selections) || new Set(selections.map(item => item.slug)).size !== selections.length) throw new Error('Featured repository selection is invalid.');
+const summaries = new Map(Object.entries(JSON.parse(await readFile(summariesPath, 'utf8'))));
 const data = `${JSON.stringify({ username: user, repositories }, null, 2)}\n`;
 await writeIfChanged(dataPath, data);
 for (const [filename, home] of [['index.html', true], ['projects.html', false]]) {
   const path = resolve(root, filename);
   const html = await readFile(path, 'utf8');
-  const section = featuredSection(repositories, selections, home);
+  const section = featuredSection(repositories, selections, summaries, home);
   const output = replaceSection(html, home ? 'selected-work' : 'sheet-03', section);
   await writeIfChanged(path, output);
 }

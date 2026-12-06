@@ -3,39 +3,39 @@
     "slug": "logicommerce-logistic-ecommerce",
     "artwork": "logistics",
     "label": "LogiCommerce",
-    "summary": "A modular logistics and commerce platform covering warehouse, inventory, shipping, suppliers, and marketplace operations.",
-    "focus": ["Logistics", "Commerce", "TypeScript"]
+    "summary": "A multi-tenant commerce and logistics platform with storefronts, warehouse fulfillment, freight booking, and proof-of-delivery records. Currently a release candidate.",
+    "focus": ["Logistics", "NestJS", "Next.js"]
   },
   {
     "slug": "ham-mahalleh",
     "artwork": "marketplace",
     "label": "Ham-Mahalleh",
-    "summary": "A local, multi-vendor marketplace connecting neighborhood sellers and buyers with store, product, order, and payment management.",
-    "focus": ["Marketplace", "NestJS", "Next.js"]
+    "summary": "A Persian-language classifieds prototype with right-to-left layouts, city and category filters, map browsing, listing submissions, and buyer–seller messaging.",
+    "focus": ["Classifieds", "NestJS", "Next.js"]
   },
   {
     "slug": "atlas-rag-as-service",
     "artwork": "knowledge",
-    "label": "Atlas RAG as a Service",
-    "summary": "An open-source knowledge API for document ingestion, embeddings, vector search, and retrieval-augmented applications.",
-    "focus": ["AI", "RAG", "Python"]
+    "label": "AtlasRAG",
+    "summary": "A local knowledge API with isolated retrieval instances. It ingests text, combines keyword and vector search, and returns answers with source citations.",
+    "focus": ["RAG", "Python", "FastAPI"]
   },
   {
     "slug": "doris-jalali-date",
     "label": "Doris Jalali Date",
-    "summary": "Java user-defined functions that add Jalali calendar conversion and date operations to Apache Doris.",
-    "focus": ["Data engineering", "Apache Doris", "Java"]
+    "summary": "Java SQL functions for Apache Doris that convert dates between the Jalali and Gregorian calendars and extract Persian date parts, including month names.",
+    "focus": ["SQL", "Apache Doris", "Java"]
   },
   {
     "slug": "northstar-seo",
     "label": "Northstar SEO",
-    "summary": "An open-source technical SEO crawler for asynchronous site analysis, on-page checks, and issue prioritization.",
-    "focus": ["SEO", "Crawler", "TypeScript"]
+    "summary": "A technical SEO audit platform that crawls sites in the background, checks indexability and on-page signals, and turns findings into prioritized fixes with scores that show each deduction.",
+    "focus": ["SEO", "NestJS", "BullMQ"]
   },
   {
     "slug": "wp-workflow-pipeline",
     "label": "WordPress Workflow Pipeline",
-    "summary": "A WordPress plugin for fetching, processing, and publishing content through configurable automation workflows.",
-    "focus": ["WordPress", "Automation", "PHP"]
+    "summary": "A WordPress plugin that runs scheduled workflows to fetch and map external data, create posts, and create or update WooCommerce products.",
+    "focus": ["WordPress", "WooCommerce", "PHP"]
   }
 ]
