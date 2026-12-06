@@ -6,7 +6,7 @@
   <title>Shahin Ilderemi | Senior Software Engineer &amp; Technical Lead</title>
   <meta name="description" content="Shahin Ilderemi is a senior software engineer and technical lead working across backend architecture, full-stack systems, data engineering, and AI integration. Explore his work and experience.">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#030609">
+  <meta name="theme-color" content="#f8f7f2">
   <link rel="canonical" href="https://ildrm.com/">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Shahin Ilderemi">
@@ -30,130 +30,114 @@
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/scene.js"></script>
   <script defer src="assets/js/visual-loader.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://ildrm.com/#profile","mainEntity":{"@type":"Person","@id":"https://ildrm.com/#shahin","name":"Shahin Ilderemi","alternateName":"Shahin Ilderemi Lotfabad","jobTitle":"Senior Software Engineer","description":"Senior software engineer and technical lead working in backend architecture, full-stack systems, data engineering and AI integration.","url":"https://ildrm.com/","image":"https://ildrm.com/assets/images/shahin-ilderemi.jpg","sameAs":["https://github.com/ildrm","https://www.linkedin.com/in/ildrm"]},"url":"https://ildrm.com/","name":"Shahin Ilderemi | Senior Software Engineer & Technical Lead","isPartOf":{"@type":"WebSite","@id":"https://ildrm.com/#website","url":"https://ildrm.com/","name":"Shahin Ilderemi"}}</script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Skip to portfolio content</a>
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-vignette" aria-hidden="true"></div>
-  <header class="hud-shell" aria-label="Observatory navigation">
-    <a class="hud-brand" href="/" aria-current="page"><i aria-hidden="true"></i><span class="brand-long">SI / SHAHIN ILDEREMI</span><span class="brand-short">SI / ILDEREMI</span></a>
-    <nav class="hud-nav" aria-label="Portfolio pages">
-      <details class="mobile-nav"><summary>Menu</summary><div class="mobile-nav-links"><a href="/" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="contact.html">Contact</a></div></details>
-      <a href="/" data-coordinate="00" aria-current="page">Home</a>
-      <a href="projects.html" data-coordinate="01">Projects</a>
-      <a href="experience.html" data-coordinate="02">Experience</a>
-      <a href="contact.html" data-coordinate="03">Contact</a>
-    </nav>
-    <div class="hud-actions">
-      <div class="progress-orbit" aria-hidden="true"><span id="progress-bar"></span></div>
-      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="ildrm. — Shahin Ilderemi, home"><i class="brand-mark" aria-hidden="true"></i>ildrm<span>.</span></a>
+      <nav class="site-nav" aria-label="Portfolio pages">
+        <details class="mobile-nav"><summary>Menu</summary><div class="mobile-nav-links"><a href="/" aria-current="page">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a></div></details>
+        <a href="/" aria-current="page">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="github-link" href="https://github.com/ildrm">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <div class="hud-status" aria-hidden="true"><i></i><span>Archive engine online</span></div>
-  <div class="hud-telemetry" id="telemetry" aria-hidden="true">LOCAL 00:00:00<br>DEPTH 000%</div>
   <main id="main-content" class="page-main home-main">
-    <section class="hero" id="hero">
-      <div class="hero-identity">
-        <div class="identity-copy">
-          <div class="title-block">
-            <span class="k">APPLICANT</span><span class="v">SHAHIN ILDEREMI LOTFABAD</span>
-            <span class="k">CLASSIFICATION</span><span class="v">Backend · Data Engineering · AI Automation</span>
-            <span class="k">STATUS</span><span class="v">Open to Remote — Relocation Considered</span>
-            <span class="k">FILED AT</span><span class="v">Mashhad, Iran</span>
-          </div>
-          <h1 class="hero-name">Shahin<br>Ilderemi</h1>
-          <p class="hero-role">Senior Software Engineer &amp; Technical Lead</p>
-          <p class="hero-intro">I design and build backend platforms, full-stack products, data systems, and AI integrations. Engineering professionally since 2012.</p>
-          <div class="hero-actions"><a class="primary-action" href="projects.html">View projects</a><a class="secondary-action" href="contact.html">Contact me</a></div>
-          <a class="scroll-cue" href="#sheet-01">Explore the profile</a>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="identity-copy">
+        <p class="availability"><i aria-hidden="true"></i>Open to remote work</p>
+        <h1 class="hero-name" id="hero-title">Shahin<br>Ilderemi<span>.</span></h1>
+        <p class="hero-role">Senior Software Engineer &amp; Technical Lead</p>
+        <p class="hero-intro">I build backend platforms, data pipelines, and AI integrations. Based in Mashhad, Iran.</p>
+        <div class="hero-actions"><a class="button primary-action" href="#selected-work">Explore my work <span aria-hidden="true">↓</span></a><a class="button secondary-action" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <figure class="form-study">
+        <div class="study-top"><span class="study-swatch" aria-hidden="true"></span>Parametric study</div>
+        <div class="study-plot">
+          <img class="study-image" src="assets/images/trefoil.webp" srcset="assets/images/trefoil-small.webp 620w, assets/images/trefoil.webp 1000w" sizes="(max-width: 740px) 78vw, 40vw" width="1000" height="710" alt="A ribbed trefoil knot with one orange segment" fetchpriority="high">
+          <canvas width="1000" height="710" aria-label="Rotated view of the trefoil knot" role="img" hidden></canvas>
         </div>
-        <figure class="portrait-stage" data-portrait-tilt aria-labelledby="portrait-caption">
-          <div class="portrait-mat">
-            <picture><source srcset="assets/images/shahin-ilderemi.webp" type="image/webp"><img class="portrait-source" id="portrait-source" src="assets/images/shahin-ilderemi.jpg" alt="Shahin Ilderemi with his family" width="464" height="522" fetchpriority="high" decoding="async"></picture>
-            <canvas class="portrait-canvas" id="portrait-canvas" width="192" height="216" aria-hidden="true"></canvas>
+        <figcaption class="study-caption">
+          <span>Trefoil knot</span>
+          <div class="study-controls" hidden><label for="study-angle">Rotate</label><input id="study-angle" type="range" min="-180" max="180" step="3" value="0"><output for="study-angle">0°</output></div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="sheet home-preview" id="selected-work" aria-labelledby="selected-work-title">
+      <div class="section-head"><div><h2 id="selected-work-title">Selected work<span>.</span></h2>
+        <p>Original open-source projects in commerce, data, and AI.</p></div>
+        <a class="text-link" href="projects.html">All projects <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="fig-grid featured-grid">
+        <article class="fig-card featured-card">
+          <img class="project-art" src="assets/images/logistics.webp" width="720" height="320" alt="" loading="lazy">
+          <div class="card-copy">
+            <h3><a href="https://github.com/ildrm/logicommerce-logistic-ecommerce">LogiCommerce<span aria-hidden="true">↗</span></a></h3>
+            <p>A modular logistics and commerce platform covering warehouse, inventory, shipping, suppliers, and marketplace operations.</p>
+            <div class="tags"><span>Logistics</span><span>Commerce</span><span>TypeScript</span></div>
           </div>
-          <figcaption class="portrait-index" id="portrait-caption">FIG. P-01 · GEOMETRIZE / INITIALIZING</figcaption>
-        </figure>
+        </article>
+        <article class="fig-card featured-card">
+          <img class="project-art" src="assets/images/marketplace.webp" width="720" height="320" alt="" loading="lazy">
+          <div class="card-copy">
+            <h3><a href="https://github.com/ildrm/ham-mahalleh">Ham-Mahalleh<span aria-hidden="true">↗</span></a></h3>
+            <p>A local, multi-vendor marketplace connecting neighborhood sellers and buyers with store, product, order, and payment management.</p>
+            <div class="tags"><span>Marketplace</span><span>NestJS</span><span>Next.js</span></div>
+          </div>
+        </article>
+        <article class="fig-card featured-card">
+          <img class="project-art" src="assets/images/knowledge.webp" width="720" height="320" alt="" loading="lazy">
+          <div class="card-copy">
+            <h3><a href="https://github.com/ildrm/atlas-rag-as-service">Atlas RAG as a Service<span aria-hidden="true">↗</span></a></h3>
+            <p>An open-source knowledge API for document ingestion, embeddings, vector search, and retrieval-augmented applications.</p>
+            <div class="tags"><span>AI</span><span>RAG</span><span>Python</span></div>
+          </div>
+        </article>
       </div>
     </section>
-    <section class="sheet" id="sheet-01" data-sheet="01">
-    <span class="clause">[0001]</span>
-    <h2>Engineering profile</h2>
-    <p class="lede">I work across software architecture, backend services, data infrastructure, and full-stack delivery. My professional record begins in 2012 and spans PHP and Laravel systems, WordPress engineering, Node.js and NestJS services, data platforms, and applied AI. <a href="experience.html">Review my experience</a> for roles, responsibilities, education, and publications.</p>
-  </section>
-
-  <!-- 0002 FIELD OF EXPERTISE -->
-  <section class="sheet" id="sheet-02" data-sheet="02">
-    <span class="clause">[0002]</span>
-    <h2>Field of Expertise</h2>
-    <div class="classification-grid">
-      <div class="class-item">
-        <span class="code">BKD · 01</span>
-        <h3>Backend &amp; APIs</h3>
-        <p>PHP, Laravel, Symfony, Node.js, Express.js, NestJS, REST, GraphQL, Socket.IO</p>
+    <section class="sheet profile" id="sheet-01" aria-labelledby="about-title">
+      <div class="profile-copy">
+        <h2 id="about-title">Engineering profile<span>.</span></h2>
+        <p class="lede">I work across the stack, from the API a product exposes to the data pipelines that keep it running.</p>
+        <p>Since 2012, my work has spanned PHP and Laravel platforms, WordPress engineering, Node.js services, and applied AI. I also lead engineering teams and design the tools they use to deliver software.</p>
+        <a class="text-link" href="experience.html">Explore my experience <span aria-hidden="true">→</span></a>
       </div>
-      <div class="class-item">
-        <span class="code">DAT · 02</span>
-        <h3>Data Engineering</h3>
-        <p>Apache Doris, Apache NiFi, Apache Flink, Apache Superset, Google BigQuery, Docker</p>
+      <figure class="portrait-stage">
+        <div class="portrait-mat"><picture><source srcset="assets/images/shahin-ilderemi.webp" type="image/webp"><img class="portrait-source" id="portrait-source" src="assets/images/shahin-ilderemi.jpg" alt="Shahin Ilderemi with his family" width="600" height="800" loading="lazy" decoding="async"></picture><canvas class="portrait-canvas" id="portrait-canvas" width="162" height="216" aria-hidden="true"></canvas></div>
+        <figcaption><span id="portrait-caption">Family portrait</span><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Draw portrait</button></figcaption>
+      </figure>
+    </section>
+    <section class="sheet expertise" id="sheet-02" aria-labelledby="expertise-title">
+      <h2 id="expertise-title">Expertise<span>.</span></h2>
+      <div class="classification-grid">
+        <div class="class-item"><h3>Backend &amp; APIs</h3><p>PHP, Laravel, Symfony, Node.js, Express, NestJS, REST, GraphQL, Socket.IO</p></div>
+        <div class="class-item"><h3>Data engineering</h3><p>Apache Doris, NiFi, Flink, Superset, Google BigQuery, Docker</p></div>
+        <div class="class-item"><h3>Frontend interfaces</h3><p>React, Next.js, TypeScript, Redux, Tailwind CSS</p></div>
+        <div class="class-item"><h3>AI &amp; automation</h3><p>LLM integration, retrieval-augmented workflows, n8n, Ollama</p></div>
+        <div class="class-item"><h3>Infrastructure</h3><p>Linux, Docker, Git, CI/CD, MySQL, MongoDB, Redis</p></div>
       </div>
-      <div class="class-item">
-        <span class="code">FRT · 03</span>
-        <h3>Frontend Interfaces</h3>
-        <p>React, Next.js (App Router / RSC), TypeScript, Redux, Tailwind CSS</p>
-      </div>
-      <div class="class-item">
-        <span class="code">AI · 04</span>
-        <h3>AI &amp; Automation</h3>
-        <p>LLM integration, retrieval-augmented workflows, n8n, Ollama</p>
-      </div>
-      <div class="class-item">
-        <span class="code">INF · 05</span>
-        <h3>Infrastructure</h3>
-        <p>Linux administration, Docker, Git, CI/CD, MySQL, MongoDB, Redis</p>
-      </div>
-    </div>
-  </section>
-    <section class="sheet home-preview" id="selected-work" data-sheet="03" aria-labelledby="selected-work-title">
-      <span class="clause">[0003]</span>
-      <h2 id="selected-work-title">Featured software projects</h2>
-      <p class="lede">A curated selection of my original open-source work, from logistics and local commerce to AI knowledge services.</p>
-      <div class="fig-grid featured-grid">
-      <article class="fig-card featured-card">
-        <div class="fig-head"><span class="fig-label">FIG. 01</span><span class="repo-origin" data-origin="mine">Original work</span></div>
-        <h3>LogiCommerce</h3>
-        <p>A modular logistics and commerce platform covering warehouse, inventory, shipping, suppliers, and marketplace operations.</p>
-        <div class="tags"><span>Logistics</span><span>Commerce</span><span>TypeScript</span></div>
-        <a class="fig-link" href="https://github.com/ildrm/logicommerce-logistic-ecommerce" target="_blank" rel="noopener noreferrer">View LogiCommerce repository</a>
-      </article>
-      <article class="fig-card featured-card">
-        <div class="fig-head"><span class="fig-label">FIG. 02</span><span class="repo-origin" data-origin="mine">Original work</span></div>
-        <h3>Ham-Mahalleh</h3>
-        <p>A local, multi-vendor marketplace connecting neighborhood sellers and buyers with store, product, order, and payment management.</p>
-        <div class="tags"><span>Marketplace</span><span>NestJS</span><span>Next.js</span></div>
-        <a class="fig-link" href="https://github.com/ildrm/ham-mahalleh" target="_blank" rel="noopener noreferrer">View Ham-Mahalleh repository</a>
-      </article>
-      <article class="fig-card featured-card">
-        <div class="fig-head"><span class="fig-label">FIG. 03</span><span class="repo-origin" data-origin="mine">Original work</span></div>
-        <h3>Atlas RAG as a Service</h3>
-        <p>An open-source knowledge API for document ingestion, embeddings, vector search, and retrieval-augmented applications.</p>
-        <div class="tags"><span>AI</span><span>RAG</span><span>Python</span></div>
-        <a class="fig-link" href="https://github.com/ildrm/atlas-rag-as-service" target="_blank" rel="noopener noreferrer">View Atlas RAG as a Service repository</a>
-      </article>
-      </div>
-      <a class="page-link" href="projects.html">Explore all projects and repositories</a>
     </section>
   </main>
   <footer class="foot">
-    <nav class="footer-nav" aria-label="Footer navigation">
-      <a href="/" aria-current="page">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="experience.html">Experience</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    END OF TRANSMISSION · SHAHIN ILDEREMI / SPATIAL SYSTEMS OBSERVATORY
+    <div class="footer-inner">
+      <span class="footer-name">Shahin Ilderemi<span>.</span></span>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/" aria-current="page">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
   </footer>
 
 </body>

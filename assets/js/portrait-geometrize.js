@@ -7,6 +7,7 @@
   if (!source || !canvas) return;
 
   var context = canvas.getContext('2d');
+  if (!context) { document.getElementById('motion-toggle').hidden = true; return; }
   var worker = null;
   var sourcePixels = null;
   var totalShapes = 3000;
@@ -86,7 +87,7 @@
   }
 
   function updateCaption(){
-    if (caption) caption.textContent = 'FIG. P-01 · GEOMETRIZE / ' + String(shapeCount).padStart(String(totalShapes).length, '0') + ' OF ' + totalShapes + ' SHAPES';
+    if (caption) caption.textContent = shapeCount.toLocaleString('en') + ' / 3,000 shapes';
   }
 
   function announceUpdate(){
@@ -114,7 +115,12 @@
     }
     if (shapeQueue.length) scheduleFrame();
     else if (shapeCount < totalShapes) window.setTimeout(requestStep, 24);
-    else document.body.classList.add('portrait-complete');
+    else {
+      document.body.classList.add('portrait-complete');
+      worker.terminate();
+      worker = null;
+      document.getElementById('motion-toggle').hidden = true;
+    }
   }
 
   function scheduleFrame(){
@@ -144,7 +150,8 @@
     shapeQueue = [];
     document.body.classList.remove('portrait-ready');
     document.body.classList.add('portrait-failed');
-    if (caption) caption.textContent = 'FIG. P-01 · GEOMETRIZE UNAVAILABLE';
+    if (caption) caption.textContent = 'Drawing unavailable';
+    document.getElementById('motion-toggle').hidden = true;
     console.warn('Portrait worker unavailable; showing the source image:', message);
   }
 
@@ -194,21 +201,25 @@
 
   source.addEventListener('error', function(){
     document.body.classList.add('portrait-failed');
-    if (caption) caption.textContent = 'FIG. P-01 · SOURCE IMAGE UNAVAILABLE';
+    document.getElementById('motion-toggle').hidden = true;
+    if (caption) caption.textContent = 'Portrait unavailable';
   }, { once:true });
 
-  window.addEventListener('site:motionchange', function(event){
-    paused = !!event.detail.paused;
-    if (!paused){
+  var inView = true;
+  function updatePlayback() {
+    paused = document.hidden || !inView || window.__siteMotion.paused;
+    if (!paused) {
       if (shapeQueue.length) scheduleFrame();
       else requestStep();
     }
-  });
-  document.addEventListener('visibilitychange', function(){
-    paused = document.hidden || !!(window.__siteMotion && window.__siteMotion.paused);
-    if (!paused){
-      if (shapeQueue.length) scheduleFrame();
-      else requestStep();
-    }
-  });
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries) {
+      inView = entries[0].isIntersecting;
+      updatePlayback();
+    }).observe(canvas);
+  }
+  window.addEventListener('site:motionchange', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
 })();

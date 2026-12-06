@@ -15,5 +15,5 @@ The homepage targets identity and positioning. Projects and Experience provide s
 - The archive filters by text, primary language, and original/fork status. Repository topics are inconsistent across the account, so no automated category labels are inferred from names.
 - Featured order and summaries are editorial choices in `assets/data/featured-projects.json`. Every configured slug must resolve to a public, original repository in the snapshot.
 - Career dates, employer names, education, and publication titles are preserved from the existing site. The available material did not provide public publication URLs, so titles remain unlinked.
-- The public professional name is Shahin Ilderemi; the longer form appears in the visible dossier and as a structured-data alternate name.
+- The public professional name is Shahin Ilderemi; the longer form is stored as a structured-data alternate name.
 - Search Console verification and real-user Core Web Vitals require owner access after deployment. Lab Lighthouse results are recorded separately and are not field INP measurements.

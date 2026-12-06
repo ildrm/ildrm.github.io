@@ -10,7 +10,11 @@ for (const width of [320, 375, 768, 1440]) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   for (const [name, path] of [['home', '/'], ['projects', '/projects.html'], ['experience', '/experience.html'], ['contact', '/contact.html'], ['not-found', '/404.html']]) {
     await page.goto(`http://127.0.0.1:4173${path}`);
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const visible = [...document.images].filter(image => image.getBoundingClientRect().top < innerHeight);
+      await Promise.all(visible.map(image => image.decode()));
+    });
     await page.screenshot({ path: resolve(output, `${name}-${width}.png`) });
   }
   await page.close();

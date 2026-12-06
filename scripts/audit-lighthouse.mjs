@@ -13,7 +13,7 @@ process.env.TMP = temporary;
 const production = process.argv.includes('--production');
 const requestedPage = process.argv.find(argument => argument.startsWith('--page='))?.slice(7);
 const paths = requestedPage ? [requestedPage === 'home' ? '/' : `/${requestedPage}.html`] : ['/', '/projects.html', '/experience.html', '/contact.html'];
-const chromePath = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const chromePath = process.env.CHROME_PATH;
 for (const path of paths) {
   const url = `${production ? 'https://ildrm.com' : 'http://127.0.0.1:4173'}${path}`;
   const chrome = await launch({ chromePath, chromeFlags: ['--headless=new', '--no-sandbox'] });

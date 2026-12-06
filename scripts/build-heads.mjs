@@ -66,13 +66,16 @@ function head(page) {
       url: `https://github.com/ildrm/${project.slug}`
     })) };
   }
+  const scripts = ['site'];
+  if (page.path === '/') scripts.push('scene', 'visual-loader');
+  if (page.path === '/projects.html') scripts.push('projects');
   return `<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escape(page.title)}</title>
   <meta name="description" content="${escape(page.description)}" />
   <meta name="robots" content="index,follow" />
-  <meta name="theme-color" content="#030609" />
+  <meta name="theme-color" content="#f8f7f2" />
   <link rel="canonical" href="${url}" />
   <meta property="og:type" content="${page.path === '/' ? 'profile' : 'website'}" />
   <meta property="og:site_name" content="Shahin Ilderemi" />
@@ -95,34 +98,54 @@ function head(page) {
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/pages.css" />
-  <script defer src="assets/js/site.js"></script>
-  <script defer src="assets/js/visual-loader.js"></script>
-  ${page.path === '/projects.html' ? '<script defer src="assets/js/projects.js"></script>\n  ' : ''}<script type="application/ld+json">${JSON.stringify(schema)}</script>
+  ${scripts.map(name => `<script defer src="assets/js/${name}.js"></script>`).join('\n  ')}
+  <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>`.replace(/ \/>/g, '>');
 }
 
-function mobileNavigation(page) {
-  const links = [
-    ['Home', '/'], ['Projects', 'projects.html'],
-    ['Experience', 'experience.html'], ['Contact', 'contact.html']
-  ];
-  return `<details class="mobile-nav"><summary>Menu</summary><div class="mobile-nav-links">${links.map(([label, href]) =>
-    `<a href="${href}"${(href === '/' ? page.file === 'index.html' : page.file === href) ? ' aria-current="page"' : ''}>${label}</a>`
-  ).join('')}</div></details>`;
+const links = [['Home', '/'], ['Projects', 'projects.html'], ['Experience', 'experience.html'], ['Contact', 'contact.html']];
+
+function navigationLinks(file) {
+  return links.map(([label, path]) => {
+    const current = file === (path === '/' ? 'index.html' : path);
+    const href = file === '404.html' && path !== '/' ? '/' + path : path;
+    return `<a href="${href}"${current ? ' aria-current="page"' : ''}>${label}</a>`;
+  }).join('\n        ');
 }
 
-for (const page of pages) {
+function header(file) {
+  const links = navigationLinks(file);
+  return `<header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="ildrm. — Shahin Ilderemi, home"><i class="brand-mark" aria-hidden="true"></i>ildrm<span>.</span></a>
+      <nav class="site-nav" aria-label="Portfolio pages">
+        <details class="mobile-nav"><summary>Menu</summary><div class="mobile-nav-links">${links}</div></details>
+        ${links}
+      </nav>
+      <a class="github-link" href="https://github.com/ildrm">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>`;
+}
+
+function footer(file) {
+  return `<footer class="foot">
+    <div class="footer-inner">
+      <span class="footer-name">Shahin Ilderemi<span>.</span></span>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        ${navigationLinks(file)}
+      </nav>
+    </div>
+  </footer>`;
+}
+
+for (const page of [...pages, { file: '404.html' }]) {
   const path = resolve(root, page.file);
   const html = await readFile(path, 'utf8');
-  let output = html.replace(/<head>[\s\S]*?<\/head>/, head(page));
-  output = output.replace(/<label class="sr-only" for="page-select">[\s\S]*?<\/select>/, mobileNavigation(page));
-  output = output.replace('SIL / ORBITAL</a>', 'SI / SHAHIN ILDEREMI</a>');
-  output = output.replaceAll('href="index.html"', 'href="/"');
-  output = output.replace(/class="hud-telemetry" id="telemetry"(?! aria-hidden=)/g, 'class="hud-telemetry" id="telemetry" aria-hidden="true"');
-  output = output.replaceAll('END OF TRANSMISSION · SIL / SPATIAL SYSTEMS OBSERVATORY · 2026', 'END OF TRANSMISSION · SHAHIN ILDEREMI / SPATIAL SYSTEMS OBSERVATORY');
-  if (page.file === 'projects.html') output = output.replace(/\s*<script defer src="assets\/js\/projects\.js"><\/script>\s*<\/body>/, '\n</body>');
+  let output = page.path ? html.replace(/<head>[\s\S]*?<\/head>/, head(page)) : html;
+  output = output.replace(/<header\b[\s\S]*?<\/header>/, header(page.file));
+  output = output.replace(/<footer\b[\s\S]*?<\/footer>/, footer(page.file));
   const sameContent = output.replace(/\r\n/g, '\n') === html.replace(/\r\n/g, '\n');
-  if (sameContent && !html.includes(`<title>${escape(page.title)}</title>`)) throw new Error(`Head replacement failed: ${page.file}`);
+  if (page.path && sameContent && !html.includes(`<title>${escape(page.title)}</title>`)) throw new Error(`Head replacement failed: ${page.file}`);
   if (!sameContent) {
     if (check) throw new Error(`${page.file} metadata is out of date.`);
     await writeFile(path, html.includes('\r\n') ? output.replace(/\r?\n/g, '\r\n') : output, 'utf8');

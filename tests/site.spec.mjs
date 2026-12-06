@@ -40,7 +40,7 @@ test('expertise cards align without overlapping and local fonts load', async ({ 
         return { x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom };
       })
     }));
-    expect(layout.fonts.length, `font declarations at ${width}px`).toBe(4);
+    expect(layout.fonts.length, `font declarations at ${width}px`).toBe(2);
     expect(layout.fonts.every(status => status === 'loaded'), `fonts at ${width}px`).toBe(true);
     let index = 0;
     for (const count of expectedRows) {
@@ -58,14 +58,10 @@ test('expertise cards align without overlapping and local fonts load', async ({ 
 test('navigation stays usable at small, tablet, and error-page widths', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 812 });
   await page.goto('/');
-  await page.addStyleTag({ content: '.no-webgl .motion-toggle{display:block!important}' });
-  const header = await page.evaluate(() => ['.hud-brand', '.mobile-nav', '.hud-actions'].map(selector => {
-    const rect = document.querySelector(selector).getBoundingClientRect();
-    return { x: rect.x, right: rect.right };
-  }));
-  expect(header[0].right).toBeLessThan(header[1].x);
-  expect(header[1].right).toBeLessThan(header[2].x);
-  expect(header[2].right).toBeLessThanOrEqual(320);
+  const brand = await page.locator('.brand').boundingBox();
+  const menu = await page.locator('.mobile-nav').boundingBox();
+  expect(brand.x + brand.width).toBeLessThan(menu.x);
+  expect(menu.x + menu.width).toBeLessThanOrEqual(320);
   await page.locator('.mobile-nav summary').click();
   await expect(page.locator('.mobile-nav-links a')).toHaveCount(4);
   await expect(page.locator('.mobile-nav-links a').last()).toBeVisible();
@@ -73,11 +69,12 @@ test('navigation stays usable at small, tablet, and error-page widths', async ({
   await page.setViewportSize({ width: 768, height: 900 });
   await page.goto('/');
   await expect(page.locator('.mobile-nav')).toBeHidden();
-  await expect(page.locator('.hud-nav > a')).toHaveCount(4);
-  for (const link of await page.locator('.hud-nav > a').all()) await expect(link).toBeVisible();
+  await expect(page.locator('.site-nav > a')).toHaveCount(4);
+  for (const link of await page.locator('.site-nav > a').all()) await expect(link).toBeVisible();
 
   await page.setViewportSize({ width: 320, height: 812 });
-  await page.goto('/404.html');
+  const missing = await page.goto('/missing/nested/path');
+  expect(missing.status()).toBe(404);
   await page.locator('.mobile-nav summary').click();
   await page.locator('.mobile-nav-links a[href="/contact.html"]').click();
   await expect(page).toHaveURL(/contact\.html$/);
@@ -91,12 +88,15 @@ test('repository filters, sort, and empty state work', async ({ page }) => {
   await expect(rows.filter({ visible: true })).toHaveCount(1);
   await page.locator('#repo-search').fill('a-query-with-no-results');
   await expect(page.locator('#repo-empty')).toBeVisible();
-  await page.locator('#repo-search').fill('');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page.locator('#repo-search')).toBeFocused();
+  await expect(rows.filter({ visible: true })).toHaveCount(repositories.length);
   await page.locator('#repo-status').selectOption('fork');
   await expect(rows.filter({ visible: true })).toHaveCount(repositories.filter(item => item.fork).length);
   await page.locator('#repo-status').selectOption('');
   await page.locator('#repo-sort').selectOption('name-desc');
-  await expect(rows.first().locator('.repo-name')).toContainText('wp-workflow-pipeline');
+  const ordered = repositories.map(repo => repo.name).sort(new Intl.Collator('en', { sensitivity: 'base' }).compare);
+  await expect(rows.first().locator('.repo-name')).toHaveText(ordered.at(-1));
 });
 
 test('essential content and mobile navigation work without JavaScript', async ({ browser }) => {
@@ -105,6 +105,8 @@ test('essential content and mobile navigation work without JavaScript', async ({
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('.hero-intro')).toBeVisible();
   await expect(page.locator('.featured-card')).toHaveCount(3);
+  await expect(page.locator('.study-image')).toBeVisible();
+  await expect(page.locator('.study-controls')).toBeHidden();
   await page.goto('http://127.0.0.1:4173/projects.html');
   await expect(page.locator('.repo-row')).toHaveCount(repositories.length);
   await page.goto('http://127.0.0.1:4173/');
@@ -115,67 +117,59 @@ test('essential content and mobile navigation work without JavaScript', async ({
   await context.close();
 });
 
-test('reduced motion keeps content visible', async ({ page }) => {
+test('reduced motion keeps the original portrait and skips the drawing worker', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('.hero-intro')).toBeVisible();
-  await expect(page.locator('.motion-toggle')).toHaveText('Motion reduced');
-  await expect(page.locator('body')).toHaveClass(/no-webgl/);
+  await expect(page.locator('#motion-toggle')).toBeHidden();
+  await expect(page.locator('.portrait-source')).toBeVisible();
+  expect(page.workers()).toHaveLength(0);
 });
 
-test('portrait painting is visible and changes before it completes', async ({ page }) => {
-  await page.route('https://cdnjs.cloudflare.com/**', route => route.abort());
+test('the geometry study rotates with the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const angle = page.getByRole('slider', { name: 'Rotate' });
+  await angle.focus();
+  await angle.press('ArrowRight');
+  await expect(page.locator('.study-controls output')).toHaveText('3°');
+  const canvas = page.locator('.study-plot canvas');
+  await expect(canvas).toBeVisible();
+  const firstView = await canvas.evaluate(element => element.toDataURL());
+  await angle.press('ArrowRight');
+  await expect(page.locator('.study-controls output')).toHaveText('6°');
+  expect(await canvas.evaluate(element => element.toDataURL())).not.toBe(firstView);
+});
+
+test('the portrait draws on request, pauses, and resumes', async ({ page }) => {
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await page.waitForFunction(() => {
-      const caption = document.getElementById('portrait-caption')?.textContent || '';
-      const count = Number((caption.match(/GEOMETRIZE \/ (\d+) OF/) || [])[1]);
-      return count >= 30 && count < 3000;
-    }, null, { timeout: 90000 });
-    await expect.poll(() => page.locator('.portrait-canvas').evaluate(canvas => Number(getComputedStyle(canvas).opacity))).toBe(1);
-    await expect.poll(() => page.locator('.portrait-source').evaluate(source => Number(getComputedStyle(source).opacity))).toBe(0);
-    const first = await page.evaluate(() => {
-      const canvas = document.getElementById('portrait-canvas');
-      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
-      let checksum = 0;
-      for (let index = 0; index < pixels.length; index += 31) checksum = (checksum * 31 + pixels[index]) >>> 0;
-      return { count: Number((document.getElementById('portrait-caption').textContent.match(/GEOMETRIZE \/ (\d+) OF/) || [])[1]), checksum };
-    });
-    await page.waitForFunction(previous => {
-      const count = Number((document.getElementById('portrait-caption')?.textContent.match(/GEOMETRIZE \/ (\d+) OF/) || [])[1]);
-      return count >= previous + 30;
-    }, first.count, { timeout: 90000 });
-    const secondChecksum = await page.evaluate(() => {
-      const canvas = document.getElementById('portrait-canvas');
-      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
-      let checksum = 0;
-      for (let index = 0; index < pixels.length; index += 31) checksum = (checksum * 31 + pixels[index]) >>> 0;
-      return checksum;
-    });
-    expect(secondChecksum, `painted pixels at ${width}px`).not.toBe(first.checksum);
-    if (width === 375) await expect(page.locator('.motion-toggle')).toBeVisible();
+    const toggle = page.locator('#motion-toggle');
+    const caption = page.locator('#portrait-caption');
+    await expect(caption).toHaveText('Family portrait');
+    expect(page.workers()).toHaveLength(0);
+    await toggle.click();
+    await expect(page.locator('body')).toHaveClass(/portrait-ready/);
+    const canvas = page.locator('.portrait-canvas');
+    await expect(canvas).toHaveCSS('opacity', '1');
+    const pixels = await canvas.evaluate(element => element.toDataURL());
+    await expect.poll(() => canvas.evaluate(element => element.toDataURL())).not.toBe(pixels);
+    await toggle.click();
+    await expect(toggle).toHaveText('Resume drawing');
+    const count = await caption.textContent();
+    await toggle.click();
+    await expect(toggle).toHaveText('Pause drawing');
+    await expect(caption).not.toHaveText(count);
   }
 });
 
-test('motion control persists and WebGL failure leaves content readable', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.route('https://cdnjs.cloudflare.com/**', route => route.abort());
+test('the photograph survives a drawing worker failure', async ({ page }) => {
+  await page.route('**/portrait-geometrize-worker.js', route => route.abort());
   await page.goto('/');
-  await page.locator('.motion-toggle').click();
-  await expect(page.locator('.motion-toggle')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('body')).toHaveClass(/motion-paused/);
-  await page.reload();
-  await expect(page.locator('.motion-toggle')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.hero-intro')).toBeVisible();
+  await page.locator('#motion-toggle').click();
+  await expect(page.locator('#portrait-caption')).toHaveText('Drawing unavailable');
   await expect(page.locator('.portrait-source')).toBeVisible();
-  await page.waitForFunction(() => document.body.classList.contains('no-webgl'));
-  await page.waitForFunction(() => document.body.classList.contains('portrait-geometrizing'));
-  await expect(page.locator('.portrait-source')).toHaveCSS('opacity', '1');
   await expect(page.locator('.portrait-canvas')).toHaveCSS('opacity', '0');
-  await page.locator('.motion-toggle').click();
-  await page.waitForFunction(() => document.body.classList.contains('portrait-ready'));
-  await expect(page.locator('.portrait-canvas')).toHaveCSS('opacity', '1');
 });
 
 test('representative widths have no horizontal overflow', async ({ page }) => {

@@ -26,7 +26,7 @@ npm run test:browser
 npm run audit:mobile
 ```
 
-`build-heads.mjs` maintains shared page metadata. It updates the four primary pages in place. Use a local HTTP address for browser testing.
+`build-heads.mjs` maintains shared page metadata. It also generates the header and footer on all five pages. Use a local HTTP address for browser testing.
 
 ## Search Console
 

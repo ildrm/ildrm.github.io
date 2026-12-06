@@ -1,19 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Shahin Ilderemi, Senior Software Engineer and Technical Lead">
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071820"/><stop offset="1" stop-color="#030609"/></linearGradient>
-    <linearGradient id="ring" x2="1" y2="1"><stop stop-color="#78e8ff"/><stop offset="1" stop-color="#ff775c"/></linearGradient>
+    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#c6c8ba"/></pattern>
   </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <path d="M45 46h182M45 46v538h1110" fill="none" stroke="#78e8ff" stroke-opacity=".55" stroke-width="2"/>
-  <path d="M1155 46h-160M1155 46v538" fill="none" stroke="#ff775c" stroke-opacity=".7" stroke-width="2"/>
-  <circle cx="947" cy="312" r="173" fill="none" stroke="url(#ring)" stroke-width="3" opacity=".7"/>
-  <ellipse cx="947" cy="312" rx="225" ry="73" transform="rotate(-28 947 312)" fill="none" stroke="#78e8ff" stroke-width="3" opacity=".75"/>
-  <circle cx="1100" cy="196" r="11" fill="#d9ff63"/>
-  <circle cx="947" cy="312" r="83" fill="none" stroke="#78e8ff" stroke-opacity=".4" stroke-width="2"/>
-  <text x="81" y="139" fill="#78e8ff" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="5">SI / ORBITAL</text>
-  <text x="80" y="294" fill="#f0f0e8" font-family="Arial,sans-serif" font-size="77" font-weight="700">Shahin Ilderemi</text>
-  <text x="82" y="356" fill="#d9ff63" font-family="Arial,sans-serif" font-size="30" font-weight="700">Senior Software Engineer · Technical Lead</text>
-  <text x="83" y="410" fill="#c2d1d2" font-family="Arial,sans-serif" font-size="25">Backend architecture  /  Full-stack systems</text>
-  <text x="83" y="450" fill="#c2d1d2" font-family="Arial,sans-serif" font-size="25">Data engineering  /  AI integration</text>
-  <text x="83" y="555" fill="#78e8ff" font-family="Arial,sans-serif" font-size="23">ildrm.com</text>
+  <rect width="1200" height="630" fill="#f8f7f2"/>
+  <rect x="64" y="52" width="38" height="38" rx="4" fill="#e65c33"/>
+  <path transform="translate(64 52) scale(.594)" d="M25 14h12L22 50H10zm19 7h12L46 44H34z" fill="#23251f"/>
+  <g font-family="Arial, sans-serif" fill="#23251f">
+    <text x="114" y="82" font-weight="700" font-size="31" letter-spacing="-2">ildrm.</text>
+    <path d="M64 120h1072" stroke="#c9cabe"/>
+    <text x="59" y="278" font-weight="700" font-size="110" letter-spacing="-8">Shahin</text>
+    <text x="59" y="379" font-weight="700" font-size="110" letter-spacing="-8">Ilderemi<tspan fill="#e65c33">.</tspan></text>
+    <text x="64" y="444" font-size="32">Senior Software Engineer</text>
+    <text x="64" y="484" font-size="32">&amp; Technical Lead</text>
+    <text x="64" y="565" fill="#565b52" font-family="monospace" font-size="21">ildrm.com</text>
+  </g>
+  <rect x="593" y="160" width="543" height="394" rx="4" fill="#eeeee5" stroke="#c9cabe"/>
+  <rect x="593" y="160" width="543" height="394" fill="url(#grid)"/>
+  <image href="trefoil.webp" x="606" y="170" width="516" height="374"/>
 </svg>

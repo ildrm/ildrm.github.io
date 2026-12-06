@@ -1,18 +1,21 @@
 [
   {
     "slug": "logicommerce-logistic-ecommerce",
+    "artwork": "logistics",
     "label": "LogiCommerce",
     "summary": "A modular logistics and commerce platform covering warehouse, inventory, shipping, suppliers, and marketplace operations.",
     "focus": ["Logistics", "Commerce", "TypeScript"]
   },
   {
     "slug": "ham-mahalleh",
+    "artwork": "marketplace",
     "label": "Ham-Mahalleh",
     "summary": "A local, multi-vendor marketplace connecting neighborhood sellers and buyers with store, product, order, and payment management.",
     "focus": ["Marketplace", "NestJS", "Next.js"]
   },
   {
     "slug": "atlas-rag-as-service",
+    "artwork": "knowledge",
     "label": "Atlas RAG as a Service",
     "summary": "An open-source knowledge API for document ingestion, embeddings, vector search, and retrieval-augmented applications.",
     "focus": ["AI", "RAG", "Python"]
