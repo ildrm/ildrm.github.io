@@ -554,6 +554,14 @@
       "archived": false
     },
     {
+      "name": "ketab-ocr",
+      "url": "https://github.com/ildrm/ketab-ocr",
+      "description": "Ketab OCR – fast, accurate OCR for printed Persian text lines",
+      "language": null,
+      "fork": true,
+      "archived": false
+    },
+    {
       "name": "Kronos",
       "url": "https://github.com/ildrm/Kronos",
       "description": "Kronos: A Foundation Model for the Language of Financial Markets",
