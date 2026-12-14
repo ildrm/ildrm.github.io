@@ -1034,6 +1034,14 @@
       "archived": false
     },
     {
+      "name": "sculta",
+      "url": "https://github.com/ildrm/sculta",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "language": null,
+      "fork": true,
+      "archived": false
+    },
+    {
       "name": "sepehr-academic-timetable-management",
       "url": "https://github.com/ildrm/sepehr-academic-timetable-management",
       "description": "Sepehr is an open-source university management and academic scheduling system with a Persian RTL student portal, course registration, transactional enrollment, waitlists, degree audits, batch seat allocation, and constraint-based timetable optimization. Built with Next.js, NestJS, TypeScript, PostgreSQL, Prisma, Redis, BullMQ, and Python OR-Tools.",
