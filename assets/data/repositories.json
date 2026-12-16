@@ -546,6 +546,14 @@
       "archived": false
     },
     {
+      "name": "iranian-shipping-woocommerce-services",
+      "url": "https://github.com/ildrm/iranian-shipping-woocommerce-services",
+      "description": "",
+      "language": "PHP",
+      "fork": false,
+      "archived": false
+    },
+    {
       "name": "kavosh-market-intelligence",
       "url": "https://github.com/ildrm/kavosh-market-intelligence",
       "description": "Kavosh is a bilingual English/Persian market-intelligence platform for crypto and FX trading research. It combines deterministic market analysis, evidence, provenance, freshness, disagreement, and invalidation into an explainable decision-support workstation powered by Next.js, NestJS, BullMQ, and TimescaleDB.",
@@ -1405,6 +1413,14 @@
       "name": "woocommerce-invoice-printer-for-auto-printing",
       "url": "https://github.com/ildrm/woocommerce-invoice-printer-for-auto-printing",
       "description": "Open-source WooCommerce automatic invoice printing plugin for WordPress. Print paid orders via a free Windows, macOS or Linux print agent or self-hosted CUPS. Includes PDF invoices, A4/A5 layouts, 58/80mm thermal receipts, shipping labels, packing lists, bulk printing, HPOS support, multilingual RTL templates and print-job tracking.",
+      "language": "PHP",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "woocommerce-iranian-payment-gateways",
+      "url": "https://github.com/ildrm/woocommerce-iranian-payment-gateways",
+      "description": "",
       "language": "PHP",
       "fork": false,
       "archived": false
