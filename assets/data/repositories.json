@@ -234,6 +234,14 @@
       "archived": false
     },
     {
+      "name": "deskalive",
+      "url": "https://github.com/ildrm/deskalive",
+      "description": "10 interactive wallpapers for Windows. Hide desktop icons under a Persian rug, shake snow off windows or play with a kitten. Portable x64 app built with C# and Win32. English and فارسی • ده والپیپر تعاملی برای ویندوز",
+      "language": null,
+      "fork": true,
+      "archived": false
+    },
+    {
       "name": "digikala-mcp",
       "url": "https://github.com/ildrm/digikala-mcp",
       "description": "MCP server for Digikala: search, compare and price-check products on Iran's largest marketplace. Read-only, no API key. 16 tools, hosted on Cloudflare Workers.",
@@ -548,7 +556,7 @@
     {
       "name": "iranian-shipping-woocommerce-services",
       "url": "https://github.com/ildrm/iranian-shipping-woocommerce-services",
-      "description": "",
+      "description": "A WooCommerce shipping and logistics plugin for Iran, cataloging 41 provider routes and offering 49 fixture-tested read-only API operations across 14 routes. Supports merchant-defined tariffs, shipment drafts, origin grouping, tracking, quote previews, and background jobs. Live carrier booking and other provider mutations are not yet available.",
       "language": "PHP",
       "fork": false,
       "archived": false
@@ -1420,7 +1428,7 @@
     {
       "name": "woocommerce-iranian-payment-gateways",
       "url": "https://github.com/ildrm/woocommerce-iranian-payment-gateways",
-      "description": "",
+      "description": "A WooCommerce plugin for Iranian payment gateways, featuring 42 configurable payment methods, 13 provider protocol adapters, and isolated sandbox checkout for ZarinPal, AqayePardakht, and IranDargah. Includes provider-specific settings, API integration, and bilingual documentation. Live transactions remain disabled pending provider validation.",
       "language": "PHP",
       "fork": false,
       "archived": false
