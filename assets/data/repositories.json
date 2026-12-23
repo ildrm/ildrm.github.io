@@ -474,6 +474,14 @@
       "archived": false
     },
     {
+      "name": "homedroid",
+      "url": "https://github.com/ildrm/homedroid",
+      "description": "Turn an old Android phone into a home server: SSH, web hosting, Jellyfin with hardware transcoding, Immich, qBittorrent, Home Assistant and a web dashboard. No root.",
+      "language": null,
+      "fork": true,
+      "archived": false
+    },
+    {
       "name": "html-voice-to-voice",
       "url": "https://github.com/ildrm/html-voice-to-voice",
       "description": "",
@@ -831,6 +839,14 @@
       "description": "",
       "language": "TypeScript",
       "fork": false,
+      "archived": false
+    },
+    {
+      "name": "pak-pay",
+      "url": "https://github.com/ildrm/pak-pay",
+      "description": "One Laravel API for Pakistani payment gateways: JazzCash, EasyPaisa, Safepay, NayaPay, PayFast and Raast. Connect once, switch gateways without touching your checkout code.",
+      "language": null,
+      "fork": true,
       "archived": false
     },
     {
