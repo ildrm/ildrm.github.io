@@ -858,6 +858,14 @@
       "archived": false
     },
     {
+      "name": "paperbat",
+      "url": "https://github.com/ildrm/paperbat",
+      "description": "Free, offline PDF editor built in pure Rust. 6.3 MB desktop app (Tauri + Leptos WASM), 36-command CLI, and 23-tool sandboxed MCP server.",
+      "language": null,
+      "fork": true,
+      "archived": false
+    },
+    {
       "name": "paperclip",
       "url": "https://github.com/ildrm/paperclip",
       "description": "The open-source app everyone uses to manage agents at work",
