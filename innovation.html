@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11181e">
+  <meta name="description" content="Explore Shahin Ilderemi’s engineering portfolio as a playable 3D technology world.">
+  <title>Innovation Hangar | Nexus District</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shahin Ilderemi","url":"https://ildrm.com","jobTitle":"Senior Software Engineer & Technical Lead","sameAs":["https://github.com/ildrm","https://www.linkedin.com/in/ildrm/"]}</script>
+<script>try{const p=JSON.parse(localStorage.getItem("nexus-preferences-v1")||"{}");document.documentElement.dataset.theme=p.theme==="light"?"light":"dark";if(p.lang){document.documentElement.lang=p.lang;document.documentElement.dir=["fa","ar","he","ur"].includes(p.lang)?"rtl":"ltr"}}catch{}</script><link rel="stylesheet" href="preferences.css"><script type="module" src="preferences.mjs"></script></head>
+<body>
+  <main id="game" aria-label="Nexus District interactive portfolio">
+    <div id="view" aria-label="3D environment. Use WASD or arrow keys to walk, drag to look, click a destination, or press E to interact." tabindex="0"></div>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="world-labels" aria-label="Interactive world destinations"></div>
+    <header class="topbar">
+      <a href="index.html" class="brand" data-route="home" aria-label="Nexus home">
+        <img class="brand-mark" src="assets/shahin-monogram.svg" alt="" width="37" height="40" aria-hidden="true">
+        <span class="logo">ildrm<span>.</span><small>NEXUS DISTRICT</small></span>
+      </a>
+      <nav id="nav" aria-label="Travel to a district">
+        <a href="index.html" data-route="home">Concourse</a>
+        <a href="skills.html" data-route="skills">Expertise</a>
+        <a href="projects.html" data-route="projects">Projects</a>
+        <a href="experience.html" data-route="experience">Experience</a>
+        <a href="contact.html" data-route="contact">Contact</a>
+        <a href="chat.html">Chat</a>
+      </nav>
+      <button id="info-toggle" class="icon-button" title="Game controls" aria-label="Game controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button>
+    </header>
+    <section class="identity" id="identity" aria-label="Current district">
+      <div class="location"><span class="location-marker"></span><span id="location">NEXUS CONCOURSE</span></div>
+      <h1 id="district-title">Shahin<br>Ilderemi<span>.</span></h1>
+      <p id="district-subtitle">Senior Software Engineer &amp;<br>Technical Lead</p>
+      <div class="identity-context" id="district-description">Explore the world I build in.</div>
+    </section>
+    <aside id="travel-panel" class="travel-panel">
+      <button id="directory-toggle" class="directory-toggle" aria-expanded="false" aria-controls="directory"><span class="list-icon" aria-hidden="true"><b></b><b></b><b></b></span><span>Destinations</span><span id="directory-count" class="count"></span></button>
+      <div id="directory" hidden>
+        <div class="list-header" id="list-header">EXPLORE THE DISTRICT</div>
+        <div id="directory-items"></div>
+      </div>
+      <button id="browse-records" class="browse-button" hidden>Browse full records</button>
+      <button id="exit-room" class="browse-button exit-room" hidden type="button">Concourse <span>Esc</span></button>
+    </aside>
+    <section class="minimap-panel" aria-label="Local map">
+      <div class="map-heading"><span>LOCAL MAP</span><button id="recenter" class="map-reset" title="Reset your position" aria-label="Reset your position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="2"/></svg></button></div>
+      <canvas id="minimap" width="270" height="180" aria-label="Map showing your location and destinations"></canvas>
+      <div class="map-footer"><span><i class="you"></i> You</span><span><i class="poi"></i> Destinations</span></div>
+    </section>
+    <section class="game-controls" aria-label="Movement controls">
+      <div class="prompt" id="prompt">
+        <span id="prompt-key" class="key">E</span><div><strong id="prompt-title">Choose a destination</strong><small id="prompt-info">Click a gate to walk there, or use the controls.</small></div>
+        <button id="interact" class="interact" hidden>Interact</button>
+      </div>
+      <div class="control-guide"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / WASD Move</span><i></i><span><span class="mouse"></span> Drag to look</span><i></i><span><kbd>E</kbd> Interact</span><i></i><span><kbd>Esc</kbd> Back</span></div>
+      <div class="touch-pad" aria-label="Touch controls"><button data-move="w" aria-label="Move forward">▲</button><button data-move="a" aria-label="Move left">◀</button><button data-move="s" aria-label="Move backward">▼</button><button data-move="d" aria-label="Move right">▶</button></div>
+    </section>
+    <div class="status-footer"><span class="online"></span><span>OPEN TO REMOTE WORK</span></div>
+    <aside class="inspector" id="inspector" hidden role="dialog" aria-modal="false" aria-labelledby="inspector-title">
+      <header class="inspector-head"><span class="inspector-context" id="inspector-context">OBJECT INSPECTION</span><button class="close" id="close-inspector" aria-label="Close details (Escape or thumb and middle finger)">×</button></header>
+      <div class="inspector-body"><h2 id="inspector-title"></h2><div id="inspector-copy"></div></div>
+    </aside>
+    <div id="help" class="help" hidden role="dialog" aria-labelledby="help-title"><div class="help-box"><button id="close-help" class="close" aria-label="Close instructions">×</button><h2 id="help-title">Explore the district</h2><p>Walk through the 3D spaces and inspect the objects to discover Shahin’s work.</p><div class="help-row"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or WASD</span><strong>Move</strong></div><div class="help-row"><span>Drag the world</span><strong>Look around</strong></div><div class="help-row"><span>Click a marked destination</span><strong>Walk &amp; interact</strong></div><div class="help-row"><span><kbd>E</kbd></span><strong>Interact nearby</strong></div><div class="help-row"><span>Top navigation</span><strong>Travel instantly</strong></div><div class="help-row"><span><kbd>Esc</kbd></span><strong>Close panel / exit room</strong></div><div class="help-row"><span>Camera: left / right hand</span><strong>Move / look or scroll</strong></div><div class="help-row"><span>Thumb + index / middle</span><strong>Interact / back or exit</strong></div><button id="start-game" class="action-button">Continue exploring</button></div></div>
+    <div id="transition" class="transition" aria-hidden="true"><div><img class="transition-mark" src="assets/shahin-monogram.svg" alt="" width="32" height="32"><span id="transition-text"></span></div></div>
+    <div id="loading" class="loading"><div class="loader-logo"><img src="assets/shahin-monogram.svg" alt="" width="126" height="126"><span class="loader-name">SHAHIN ILDEREMI</span></div><p>Preparing the district…</p><div class="loader-bar"><i></i></div></div>
+    <noscript><div class="nojs"><h1>Shahin Ilderemi</h1><p>Enable JavaScript to explore the interactive portfolio, or read the <a href="portfolio.html">classic portfolio</a>. Visit <a href="https://github.com/ildrm">GitHub</a> or <a href="mailto:ildrm@hotmail.com">contact Shahin</a>.</p></div></noscript>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

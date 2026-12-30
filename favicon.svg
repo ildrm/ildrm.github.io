@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>Shahin Ilderemi</title>
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="#11181e"/>
+  <g fill="#ff8b42" transform="translate(5.5 7) scale(.0646) translate(-255.8 -184)">
+    <path fill-rule="evenodd" d="M261.5 433.5 881.5 184 1075.5 270 261.5 585.5Z M623.8 336a41 40 0 1 0 0 80 41 40 0 1 0 0-80Z"/>
+    <path d="M263 602 570.6 485.6V718.4Z M691.2 446 984.5 563.4 691.2 677.2Z"/>
+    <path d="M255.8 869.5 989.3 578.6V747.4L447.8 960.2Z"/>
+  </g>
+</svg>

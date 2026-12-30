@@ -1,217 +1,66 @@
-<h1 align="center">Shahin Ilderemi</h1>
+# Nexus District — playable portfolio
 
-<p align="center">
-  <strong>Senior Software Engineer — Full-Stack · Data Engineering · AI Integration</strong>
-</p>
+A static multipage Three.js portfolio structured as a third-person exploration game. Walk using WASD and arrow keys, drag to look around, click any highlighted destination to travel and interact, or use the shared navigation for instant travel. The local map is interactive. Touch controls are included.
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=22&pause=1200&center=true&vCenter=true&width=900&lines=Full-Stack+Engineering;Cloud-Native+Architecture;AI+Automation+and+LLM+Systems;Realtime+Media+Processing;Developer+Experience+and+Technical+Leadership" alt="Animated technical focus lines" />
-</p>
+The game has an original 3D floor plan, modeled avatar, scene-specific destinations, collision-aware movement and object inspection. All links, repository data, professional records, and contact actions remain tied to the relevant exhibits. The complete searchable repository archive, career history, education and publications are available in the room directories.
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/ildrm">
-    <img src="https://img.shields.io/badge/LinkedIn-ildrm-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://github.com/ildrm">
-    <img src="https://img.shields.io/badge/GitHub-ildrm-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  <img src="https://komarev.com/ghpvc/?username=ildrm&style=for-the-badge&color=blue" alt="Profile views" />
-</p>
+## Hosting
+Deploy the contents of `dist/` on a static hosting service or GitHub Pages; keep the existing custom domain configuration. No package install or build step is required. Serve over HTTP rather than opening a file:// URL directly.
 
----
+The vendored Three.js modules and their MIT license are located under `dist/vendor/`. WebGL 2 is the primary renderer; when unavailable, a CPU canvas renderer renders the same 3D scene, camera and hit testing at reduced visual fidelity.
 
-## Engineering Profile
+## Dynamic Project Foundry
+The public GitHub API is paginated on room entry; only public, non-fork repositories owned by `ildrm` are included. Exclusions are adjustable in `dist/project-catalog.js`. The catalogue caches for 15 minutes per browser session; Refresh from GitHub fetches immediately. A verified public snapshot (154 originals on 2026-12-29) is used if GitHub is unreachable. If a previously public repository becomes private, a successful sync removes it; the historic fallback must be updated as well. No credentials are embedded.
 
-I have worked professionally in software engineering since 2012, across software development, system architecture, infrastructure, realtime systems, media processing, AI integration, and automation.
+Eight color-coded sectors and procedural model templates give every eligible project a physical exhibit, an orbiting name sign, a repository link, and an illuminated proximity inspection. Local geometry is lazy-loaded; the whole-room map and searchable directory cover all projects. Distant visits use fast travel followed by a walking approach. WebGL uses actual ambient/directional dimming and a spotlight; the CPU fallback approximates the effect.
 
-My work focuses on building systems that are scalable, observable, maintainable, and resilient. I design across the full engineering surface: application code, infrastructure, data flow, deployment strategy, automation, developer workflow, and long-term system evolution.
+## Expanded edition (December 2026)
 
----
+Eleven unique playable spaces: Nexus Concourse, Project Foundry, Systems Lab, Operations Deck, Data Refinery, Intelligence Lab, Architecture Studio, Career Archive, Knowledge Vault, Innovation Hangar and Comms Tower. The Concourse connects them through spatial portals and a shared Map menu. All exhibits use smoothly animated proximity lighting. Inspecting a station opens its relevant record and links; technical exhibits also connect to filtered project listings.
 
-## What I Build
+- Modes: free exploration, recruiter shortcuts, developer shortcuts and a guided tour; the classic portfolio at `portfolio.html` is a fully readable, accessible HTML alternative with 16 career records, education, publications and live project search.
+- Field log: local browser discovery progress, technology inventory, skill tree, achievements and a hidden terminal.
+- Project Foundry: nine interactive concept demonstrations (not the actual repository applications), public readme/release inspection and linked related technologies.
+- Guide: local retrieval/search over the real portfolio and public repository metadata, not a remote generative AI model. No API key or backend.
+- Settings: original generated ambient soundtrack (35-second crossfaded loop), step and selection effects, audio opt-in, volume controls, graphics presets, reduced interface animations and screenshot capture.
+- Optional experimental hand controls: pinned MediaPipe Hand Landmarker SDK/model downloads only after opt-in, processing on device. The camera is disabled by default and its tracks stop on exit, tab hiding or Stop camera. Move one palm from its calibrated neutral position; pinch thumb and index to interact. A second hand may select. Camera access and third-party model availability depend on the browser; WASD/touch remain available.
+- Shahin's supplied photograph is integrated as a real texture in the Concourse, and shown in the inspector, recruiter and classic views.
 
-| Area | Focus |
-|---|---|
-| Cloud Platforms | AWS, Google Cloud, DigitalOcean, Vultr |
-| Architecture | Microservices, event-driven systems, distributed systems, monolith-to-microservice migration |
-| Backend | APIs, service layers, authentication, domain modeling, integration design |
-| Frontend | React, Vue, Next.js, Tailwind, SSR, SSG, performance tuning |
-| DevOps | Docker, Kubernetes, CI/CD, Terraform, Ansible, observability |
-| Realtime Systems | WebSockets, WebRTC, Socket.IO, MQTT, live streaming |
-| Media Processing | FFmpeg, GStreamer, OBS, video/audio pipelines |
-| AI Systems | LLM integration, RAG pipelines, chatbots, automation agents |
-| Data Engineering | PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, ETL, replication |
+## Deployment notes
 
----
+The ZIP is a root-level static GitHub Pages package; merge its files into the existing website repository rather than deleting unrelated routes such as the existing CV or FAQ. Preserve project history and the domain configuration. The included optional scheduled GitHub Actions workflow updates the public repository snapshot and can deploy it through the GitHub Pages Actions source when enabled. No credentials or private repository data are included. The live catalog is fetched by the visitor's browser; the fallback is historical and may temporarily show a previously public project until refreshed, so keep the snapshot current.
 
-## System Architecture Mindset
+Audio starts only after the visitor enables it, due to browser autoplay policies. The WebGL renderer should be tested again on a hardware-accelerated browser; the cloud verification used the software 3D fallback. Camera controls are experimental and require real-device testing. The project descriptions are live when available; the demonstrations are explicit local concept simulations.
 
-```mermaid
-flowchart TD
-    A[Business Problem] --> B[Domain Model]
-    B --> C[System Architecture]
-    C --> D[Application Services]
-    C --> E[Infrastructure]
-    C --> F[Data Layer]
-    D --> G[APIs and Interfaces]
-    E --> H[Cloud, Containers, CI/CD]
-    F --> I[Storage, Search, Cache, Pipelines]
-    G --> J[User Workflows]
-    H --> K[Observability and Resilience]
-    I --> K
-    J --> K
-    K --> L[Maintainable Production System]
-````
+## Two-hand navigation and project dossiers (December 2026)
 
----
+- Arrow keys or physical WASD: movement. Drag: camera. E: interact. Escape: close a dialog or inspected exhibit, then return to the Concourse from any room. Every room also has a Concourse button.
+- Optional Settings → Enable two-hand controls: hold both open palms in a comfortable neutral position. Left controls movement, right controls horizontal and vertical camera orbit; the right hand scrolls an open details panel. Thumb + index selects; thumb + middle goes back. Hold briefly and release before repeating. Recenter or Swap hands if needed. No microphone or camera upload is used. Physical camera tracking requires HTTPS and the external MediaPipe runtime and model. This feature is experimental; deterministic gesture tests are in tests/gestures.mjs.
+- All 154 saved public original GitHub repositories have project dossiers, joined by repository ID. 147 are matched to the HEXA public portfolio source (pinned commit and dated assessment in hexa-project-details.json); seven use their own public GitHub README. The GitHub list continues to refresh dynamically, and unassessed new items display repository facts and can load a README. Readiness is an estimate, not completed feature percentage, and business-model proposals are not operating business or revenue claims.
 
-## Technical Stack
+## Local AI Chat
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=nodejs,php,python,go,cpp,laravel,symfony,nestjs,fastapi,react,vue,nextjs,tailwind,aws,gcp,docker,kubernetes,terraform,ansible,postgres,mysql,mongodb,redis,elasticsearch,graphql,linux,git,githubactions" alt="Technical stack icons" />
-</p>
+The **Chat** navigation link opens a separate static terminal at `chat.html`. The 3D game is not initialized there, leaving more memory for the model. The first screen asks for explicit download permission; declining or canceling keeps chat disabled. No model or machine-learning library is downloaded before consent.
 
----
+The local module worker uses Transformers.js 4.3.2 and the pinned `onnx-community/Qwen3.5-0.8B-ONNX-OPT` revision `9a4c21d8f724176b0a7edaaed36303044451886e`. Only the text decoder and embedding sessions are loaded: no vision/audio weights. On WebGPU with shader-f16, the Q4F16 text graphs total about 584 MB; on CPU the Q4 text graphs total about 647 MB. Before consent, the UI estimates a first download of 620–680 MB (WebGPU) or 680–750 MB (CPU), including tokenizer and runtime overhead; actual transfer varies with cache and browser. Automatic mode detects hardware locally. Browser support and memory determine whether the model runs; a real inference smoke test must complete first.
 
-## Backend Engineering
+Cache Storage reuses completed model downloads where quota permits. Users can delete the dedicated Qwen and legacy Gemma model caches. CDN runtime assets may still require network access. The model executes locally, with no hosted inference API and no conversation persistence. A short system instruction asks the model to use the requested language and acknowledge uncertainty; a Persian-language instruction is used for predominantly Persian input. Fast mode uses deterministic decoding and a 384-token reply budget; optional Reasoning mode uses up to 768 tokens including reasoning, with only the final answer displayed. New chat, Stop and Unload remain available. Small local models can still make errors; a GPU is recommended for the longer reasoning mode.
 
-* Languages: `Node.js`, `PHP`, `Python`, `Go`, `C++`
-* Frameworks: `Laravel`, `Express`, `NestJS`, `Symfony`, `FastAPI`
-* Patterns: `DDD`, `CQRS`, `Service Layer`, `Repository`, `Ports and Adapters`
-* APIs: `REST`, `GraphQL`, `gRPC`, `WebSockets`, `OAuth2`, `JWT`, `Webhooks`
+Optional Weather is an explicit client-side city lookup: the user enters a city and searches with Open-Meteo's geocoding API, then confirms a matching place to fetch current conditions. It sends no chat messages and does not request device location. Basic English and Persian current-weather questions prompt the visitor to use the Weather tool instead of inventing live weather. API availability depends on the visitor's network. No API key, server or build step is needed; serve via HTTPS for WebGPU, or localhost for development.
 
----
+Run `node tests/chat-state.mjs`, `node tests/chat-weather.mjs` and `node tests/chat-format.mjs` to test consent gating, the local state machine, multilingual/weather handling, reasoning output filtering, weather payload validation and safe formatting.
 
-## Cloud, Infrastructure, and DevOps
+Message presentation uses locally vendored Marked 17.0.5 (MIT) only as a lexer. The same safe DOM renderer formats both prompts and replies, including GFM Markdown, inline and fenced code, lists, quotes, and scrollable tables. Incomplete fences are rendered as code through the end of the streamed text; the original message stays unchanged in conversation history. Raw HTML is displayed literally and remote images are not loaded. Only explicit HTTP(S)/mailto links are enabled. Run `node tests/chat-format.mjs` to validate formatting and safe rendering.
 
-* Platforms: `AWS`, `Google Cloud`, `DigitalOcean`, `Vultr`
-* Runtime: `Docker`, `Kubernetes`, `Helm`, `Load Balancers`, `Auto-scaling`, `HA Clustering`
-* IaC and Automation: `Terraform`, `Ansible`, `Cloud-Init`
-* Delivery: `GitLab CI/CD`, `GitHub Actions`, automated deployments, release pipelines
-* Operations: monitoring, logging, backup/recovery, failover, self-diagnosing services
+## Global appearance and localization
 
----
+Light/dark appearance and language controls are shared by the 3D world, every room, the classic portfolio and Chat. Preferences are saved locally in the browser; the light palette changes the rendered scene's materials and lighting as well as the interface. The 3D avatar has articulated limbs, armor and a redesigned helmet; room surfaces, architectural features, project plinths and lighting have been upgraded without changing the navigation and interaction geometry.
 
-## Realtime, Media, and Automation
+Twenty languages: English, Persian, Arabic, Bengali, Urdu, Turkish, German, French, Spanish, Italian, Portuguese, Dutch, Russian, Ukrainian, Polish, Simplified Chinese, Japanese, Korean, Hindi and Indonesian. Persian, Arabic and Urdu are right-to-left; Bengali is left-to-right; the controls mirror without changing physical movement directions or map coordinates. Appropriate variable/family fonts are loaded per chosen language, including Estedad for Persian, via Google Fonts with local system fallbacks. Only the active locale's static JavaScript module is loaded. English is embedded in the original content.
 
-* Realtime: `WebSockets`, `WebRTC`, `Socket.IO`, `MQTT`
-* Media: `FFmpeg`, `GStreamer`, `OBS`
-* Use cases: live streaming, video encoding pipelines, screen recording, audio processing, virtual media mixers
-* Automation: crawlers, extractors, task scheduling, notification engines, workflow orchestration
+The locale packs are bundled static translations with context-reviewed UI, technical terminology and profile-name overrides. Bengali was prepared using local model inference and reviewed UI phrases. Existing prose is machine-assisted; technical identifiers, source code, URLs, contact details and original README files remain in their published form. No external translation calls or translation API keys are used. New public repositories appear automatically; translations for their new descriptions must be prepared offline and shipped in a future locale-pack update (the source remains accessible via GitHub). Run `python scripts/localize.py` to audit the installed static dictionaries and `node tests/localization.mjs` to verify languages, direction, typography, page integration and dictionary coverage.
 
----
+To switch the game avatar, use **Character** in the game HUD or **Settings → Character → Choose character**. Nexus Scout, Atlas Guardian and Pulse Engineer have distinct 3D silhouettes, equipment and palettes. The selection is saved on the device; navigation, game controls and exhibit interactions are unchanged.
 
-## AI, NLP, and LLM Systems
-
-* AI integration: `OpenAI`, `Claude`, `LangChain`, `Transformers`
-* NLP: `spaCy`, prompt engineering, information extraction
-* Retrieval systems: RAG pipelines, semantic search, document processing
-* Automation agents: chatbot logic, tool-using agents, LLM-based interfaces
-* OCR and document processing: `Tesseract`, structured extraction, pipeline automation
-
----
-
-## GitHub Activity
-
-<p align="center">
-  <img 
-    src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ildrm&theme=github_dark" 
-    alt="GitHub profile summary" 
-  />
-</p>
-
-<p align="center">
-  <img 
-    src="https://github-readme-activity-graph.vercel.app/graph?username=ildrm&theme=github-compact&hide_border=true&area=true" 
-    alt="GitHub contribution activity graph" 
-  />
-</p>
-
-<p align="center">
-  <img 
-    src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ildrm&theme=github_dark" 
-    alt="Repositories per language" 
-  />
-  <img 
-    src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=ildrm&theme=github_dark" 
-    alt="Most committed languages" 
-  />
-</p>
-
-<p align="center">
-  <img 
-    src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=ildrm&theme=github_dark" 
-    alt="GitHub stats" 
-  />
-  <img 
-    src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=ildrm&theme=github_dark&utcOffset=3" 
-    alt="Productive time" 
-  />
-</p>
-
----
-
-## Engineering Principles
-
-| Principle            | Application                                                                               |
-| -------------------- | ----------------------------------------------------------------------------------------- |
-| System thinking      | Every service, database, queue, and deployment belongs to a larger operating environment. |
-| Resilience           | Fault tolerance, observability, recovery, and graceful degradation are designed early.    |
-| Maintainability      | Code structure, documentation, tests, and deployment paths must support long-term change. |
-| Developer experience | Strong teams need clean tooling, repeatable workflows, and low-friction environments.     |
-| Automation           | Repetitive operational work should become reliable infrastructure or software.            |
-| Clarity              | Architecture must be understandable before it can be trusted.                             |
-
----
-
-## Leadership and Collaboration
-
-I design engineering workflows, lead architecture sessions, review production code, plan infrastructure, mentor developers, and build systems that reduce operational friction.
-
-My leadership style is technical, practical, and implementation-oriented: define the system clearly, remove ambiguity, automate the repeatable parts, and make the path to production reliable.
-
----
-
-## Current Focus
-
-```mermaid
-mindmap
-  root((Engineering Focus))
-    Cloud-Native Systems
-      Kubernetes
-      CI/CD
-      Infrastructure as Code
-      Observability
-    AI Systems
-      LLM Interfaces
-      RAG Pipelines
-      Automation Agents
-      Intelligent Search
-    Platform Engineering
-      Developer Experience
-      Internal Tools
-      Deployment Automation
-      Self-Diagnosing Services
-    Realtime Media
-      Streaming
-      Encoding Pipelines
-      WebRTC
-      Audio and Video Processing
-```
-
----
-
-## Connect
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/ildrm">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://github.com/ildrm?tab=repositories">
-    <img src="https://img.shields.io/badge/GitHub-Repositories-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repositories" />
-  </a>
-</p>
-
----
-
-> Code is not just instruction. It is structure, philosophy, and foresight combined. True engineering is invisible until it fails. I build systems that do not.
+## Owner name localization
+The canonical name mapping is maintained in `dist/person-name.mjs` (or `person-name.mjs` in the GitHub Pages package). Persian and Arabic display the owner's exact spelling, شاهین ایلدرمی; other scripts use proposed phonetic transliterations. Latin-script locales retain Shahin Ilderemi, except Turkish (Şahin İlderemi). The homepage, navigation titles, loading screen, profile copy and 3D labels use the same mapping. The logo, English identity, URLs, repository names and visitor chat text are unchanged. Run `node tests/person-name.mjs` to validate the mapping.

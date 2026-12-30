@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {citySearchURL,conditionsURL,parseCurrent,placeName,describeCode} from '../chat-weather.mjs';
+let q=citySearchURL('مشهد','fa');
+assert.equal(q.origin,'https://geocoding-api.open-meteo.com');
+assert.equal(q.searchParams.get('name'),'مشهد');assert.equal(q.searchParams.get('language'),'fa');
+assert.throws(()=>citySearchURL(''));
+q=conditionsURL({latitude:36.3,longitude:59.6});
+assert.equal(q.origin,'https://api.open-meteo.com');assert.equal(q.searchParams.get('timezone'),'auto');
+assert.throws(()=>conditionsURL({latitude:91,longitude:5}));
+assert.equal(placeName({name:'Mashhad',admin1:'Razavi Khorasan',country:'Iran'}),'Mashhad, Razavi Khorasan, Iran');
+assert.equal(describeCode(0),'Clear sky');
+const current=parseCurrent({current:{temperature_2m:10,relative_humidity_2m:60,apparent_temperature:8,wind_speed_10m:5,weather_code:2,time:'2026-12-29T12:15'},current_units:{temperature_2m:'°C',relative_humidity_2m:'%',apparent_temperature:'°C',wind_speed_10m:'km/h'},timezone:'Asia/Tehran'});
+assert.equal(current.temperature,'10 °C');assert.equal(current.description,'Partly cloudy');assert.equal(current.time,'2026-12-29 12:15');
+assert.throws(()=>parseCurrent({}));
+console.log('PASS: explicit city lookup, validated locations, weather data formatting, error handling');

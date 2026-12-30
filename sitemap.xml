@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ildrm.com/</loc></url>
-  <url><loc>https://ildrm.com/projects.html</loc></url>
-  <url><loc>https://ildrm.com/experience.html</loc></url>
-  <url><loc>https://ildrm.com/contact.html</loc></url>
+<url><loc>https://ildrm.com/</loc></url>
+<url><loc>https://ildrm.com/portfolio.html</loc></url>
+<url><loc>https://ildrm.com/projects.html</loc></url>
+<url><loc>https://ildrm.com/skills.html</loc></url>
+<url><loc>https://ildrm.com/experience.html</loc></url>
+<url><loc>https://ildrm.com/contact.html</loc></url>
+<url><loc>https://ildrm.com/devops.html</loc></url>
+<url><loc>https://ildrm.com/data.html</loc></url>
+<url><loc>https://ildrm.com/ai.html</loc></url>
+<url><loc>https://ildrm.com/architecture.html</loc></url>
+<url><loc>https://ildrm.com/library.html</loc></url>
+<url><loc>https://ildrm.com/innovation.html</loc></url>
+<url><loc>https://ildrm.com/chat.html</loc></url>
 </urlset>
