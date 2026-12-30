@@ -2,11 +2,13 @@ import {tr} from './preferences.mjs';
 import { ChatSession, MODEL, MAX_INPUT, weatherQuestion, weatherReply } from './chat-core.mjs';
 import { renderMessage } from './chat-format.mjs';
 import { installWeatherUI } from './chat-weather.mjs';
+import { installVoiceUI } from './chat-voice.js';
 const $ = id => document.getElementById(id);
 const el = Object.fromEntries(['consent','loading','unavailable','conversation','consent-title','consent-description','accept','decline','device','cache-state','loading-stage','download-progress','download-file','download-bytes','cancel','unavailable-title','unavailable-message','reconsider','terminal-status','execution','connection','new-chat','unload','welcome','messages','chat-form','prompt','send','stop','composer-hint','chat-notice','clear-cache','precision','download-estimate','compute-estimate','hardware-check','weather-open','response-controls','response-mode'].map(id=>[id,$(id)]));
 let history = [], pending = null, streamed = '', stopped = false, execution = '', notice = '', readiness = false;
 let renderFrame = null, supportsGPU=null;
 const weather=installWeatherUI();
+const voice=installVoiceUI({prompt:el.prompt,onDraft:(message)=>{setNotice(message);updateButtons(session.state);}});
 function cancelRender() { if (renderFrame !== null) cancelAnimationFrame(renderFrame); renderFrame = null; }
 function nearBottom() { return el.conversation.scrollHeight - el.conversation.scrollTop - el.conversation.clientHeight < 72; }
 function scheduleStreamRender() {
@@ -25,9 +27,9 @@ function updateConnection(text) {
   const dot = document.createElement('i'); dot.className='status-dot';
   el.connection.replaceChildren(dot,document.createTextNode(' '+text));
 }
-function resetConversation() {
+function resetConversation({keepDraft=false}={}) {
   cancelRender(); history=[]; pending=null; streamed=''; stopped=false;
-  el.messages.replaceChildren(); el.welcome.hidden=false; el.prompt.value='';
+  el.messages.replaceChildren(); el.welcome.hidden=false; if(!keepDraft)el.prompt.value='';
 }
 function scrollChat() { el.conversation.scrollTop=el.conversation.scrollHeight; }
 function addMessage(role,text,labelText=null) {
@@ -40,7 +42,8 @@ function addMessage(role,text,labelText=null) {
 }
 function updateButtons(state) {
   const ready = state==='ready', generating = state==='generating';
-  el.prompt.disabled=!ready; el.send.disabled=!ready || !el.prompt.value.trim();
+  voice.setChatState(state);
+  el.prompt.disabled=generating||state==='loading'; el.send.disabled=!ready || !el.prompt.value.trim();
   el['new-chat'].disabled=!ready;
   el['weather-open'].hidden=!ready;
   el['response-controls'].hidden=!(ready||generating);
@@ -49,7 +52,7 @@ function updateButtons(state) {
   el.stop.hidden=!generating; el.stop.disabled=stopped;
   el.send.hidden=generating;
   el['clear-cache'].disabled=state==='loading'||ready||generating;
-  el.prompt.placeholder=ready?'Ask Qwen a question…':generating?'Qwen is responding…':'Load the model to begin chatting…';
+  el.prompt.placeholder=ready?'Ask Qwen a question…':generating?'Qwen is responding…':'Compose a draft; load Qwen to send…';
   el['composer-hint'].textContent=ready?'Enter to send · Shift + Enter for a new line':generating?'Generating locally…':'Local inference · no chat server';
 }
 function renderState(event) {
@@ -60,13 +63,13 @@ function renderState(event) {
   el.unavailable.hidden=state!=='unavailable';
   el.conversation.hidden=!(state==='ready'||state==='generating');
   if (state==='consent') {
-    execution=''; readiness=false; weather.close(); setNotice(''); resetConversation();
+    execution=''; readiness=false; weather.close(); setNotice(''); resetConversation({keepDraft:true});
     el.precision.textContent='Q4F16 / Q4 · ONNX';
     el['terminal-status'].textContent='Awaiting download permission';
     el.execution.textContent='On your device'; updateConnection('Not loaded');
     el['consent-title'].focus({preventScroll:true}); void refreshCache();
   } else if (state==='loading') {
-    setNotice(''); resetConversation(); readiness=false;
+    setNotice(''); resetConversation({keepDraft:true}); readiness=false;
     el['terminal-status'].textContent='Loading model on your device';
     el['loading-stage'].textContent='Starting local runtime…';
     el['download-progress'].removeAttribute('value');
@@ -75,7 +78,7 @@ function renderState(event) {
     el.execution.textContent='Preparing'; updateConnection('Loading');
     el.cancel.focus({preventScroll:true});
   } else if (state==='unavailable') {
-    readiness=false; weather.close(); resetConversation(); execution='';
+    readiness=false; weather.close(); resetConversation({keepDraft:event.reason!=='unloaded'}); execution='';
     el.execution.textContent='On your device'; updateConnection('Not loaded');
     el['terminal-status'].textContent='Model not loaded';
     const copy={
@@ -215,7 +218,7 @@ el['clear-cache'].addEventListener('click',async()=>{
   finally {el.accept.disabled=false;updateButtons(session.state);}
 });
 // A navigation away stops all local computation (including bfcache page restores).
-window.addEventListener('pagehide',()=>{weather.close();cancelRender();session.dispose();});
-window.addEventListener('pageshow',event=>{if(event.persisted){session.ask();}});
+window.addEventListener('pagehide',()=>{voice.dispose();weather.close();cancelRender();session.dispose();});
+window.addEventListener('pageshow',event=>{if(event.persisted){voice.resume();session.ask();}});
 document.body.dataset.state='consent';
 updateButtons('consent'); refreshEstimate(); void detectHardware(); void refreshCache();

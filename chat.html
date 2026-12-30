@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="chat.css">
-<script>try{const p=JSON.parse(localStorage.getItem("nexus-preferences-v1")||"{}");document.documentElement.dataset.theme=p.theme==="light"?"light":"dark";if(p.lang){document.documentElement.lang=p.lang;document.documentElement.dir=["fa","ar","he","ur"].includes(p.lang)?"rtl":"ltr"}}catch{}</script><link rel="stylesheet" href="preferences.css"><script type="module" src="preferences.mjs"></script></head>
+<script>try{const p=JSON.parse(localStorage.getItem("nexus-preferences-v1")||"{}");document.documentElement.dataset.theme=p.theme==="light"?"light":"dark";if(p.lang){document.documentElement.lang=p.lang;document.documentElement.dir=["fa","ar","ur"].includes(p.lang)?"rtl":"ltr"}}catch{}</script><link rel="stylesheet" href="preferences.css"><script type="module" src="preferences.mjs"></script></head>
 <body class="chat-page">
   <header class="topbar">
     <a href="index.html" class="brand" aria-label="Nexus home">
@@ -95,12 +95,37 @@
         <form id="chat-form" autocomplete="off">
           <label class="sr-only" for="prompt">Your message</label>
           <textarea id="prompt" rows="2" maxlength="3200" dir="auto" placeholder="Load the model to begin chatting…" disabled></textarea>
+          <button class="voice-button secondary-button" id="voice-open" type="button" aria-label="Voice input" title="Voice input">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6"/></svg>
+          </button>
           <button class="send-button" id="send" type="submit" disabled aria-label="Send message" title="Send message">↑</button>
           <button class="stop-button secondary-button" id="stop" type="button" hidden>Stop</button>
         </form>
         <div class="chat-footer-meta"><span id="composer-hint">Local inference · no chat server</span><span>Qwen3.5 0.8B can make mistakes.</span></div>
         <div id="chat-notice" class="chat-notice" aria-live="polite" hidden></div>
       </footer>
+      <dialog id="voice-dialog" class="voice-dialog" aria-labelledby="voice-title">
+        <div class="voice-header"><div><h3 id="voice-title">Voice input</h3><p class="voice-engine" data-no-translate>TinyASR · INT4 · WebAssembly</p></div><button type="button" class="quiet-button" id="voice-close">Close</button></div>
+        <p class="voice-description">Speak a message and turn it into editable text. Audio stays on your device and is never sent to a server.</p>
+        <label for="voice-language">Speech language</label>
+        <select id="voice-language" data-no-translate></select>
+        <div class="voice-estimate"><span>Estimated first download</span><strong id="voice-estimate" dir="ltr" data-no-translate>—</strong></div>
+        <p class="voice-description">Only the selected language pack is downloaded with your permission. Cached files can be reused. Record up to 60 seconds.</p>
+        <div class="voice-status-box">
+          <p id="voice-status" role="status" aria-live="polite">Load the voice model to enable microphone recording.</p>
+          <progress id="voice-progress" max="100" aria-label="Voice processing progress" hidden></progress>
+          <div id="voice-bytes" dir="ltr" class="progress-label" data-no-translate hidden></div>
+          <div class="voice-recording"><span id="voice-timer" dir="ltr" data-no-translate hidden>0:00 / 1:00</span><meter id="voice-meter" min="0" max="1" value="0" aria-label="Microphone level" hidden></meter></div>
+          <p id="voice-detail" class="voice-detail" dir="auto" data-no-translate hidden></p>
+        </div>
+        <div class="voice-actions">
+          <button type="button" class="primary-button" id="voice-load">Download voice model</button>
+          <button type="button" class="primary-button" id="voice-record" hidden>Start recording</button>
+          <button type="button" class="primary-button voice-stop" id="voice-stop" hidden>Stop and transcribe</button>
+          <button type="button" class="secondary-button" id="voice-delete-cache">Delete voice cache</button>
+        </div>
+        <p class="voice-citation"><a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener noreferrer">TinyASR model documentation</a></p>
+      </dialog>
       <dialog id="weather-dialog" class="weather-dialog" aria-labelledby="weather-title">
         <div class="weather-header"><h3 id="weather-title">Current weather</h3><button class="quiet-button" type="button" id="weather-close" aria-label="Close weather lookup">Close</button></div>
         <p>Search for a city to get current conditions. Your city search and selected coordinates are sent to <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> only when you use this tool. No chat messages or device location are sent.</p>

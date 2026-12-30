@@ -1,3 +1,5 @@
+import {academicGlossary} from './academic-language.mjs';
+import {voiceGlossary} from './voice-language.mjs';
 import {projectStates} from './project-states.mjs';
 import {sourceLabels} from './source-labels.mjs';
 import {runtimePhrases} from './runtime-phrases.mjs';
@@ -90,7 +92,7 @@ const faCorrections={
 };
 function glossary(){
  const labels=primaryRoles[lang]||primaryRoles.en;
- return {...reviewedGlossary(lang),...technicalGlossary(lang),...nameGlossary(lang),...reviewedUI(lang),...runtimePhrases(lang),...sourceLabels(lang),...projectStates(lang),'Senior Software Engineer &':labels[0],'Technical Lead':labels[1],'Explore the world I build in.':labels[2],...(lang==='fa'?{...faCorrections,...faReviewed}:{})};
+ return {...reviewedGlossary(lang),...technicalGlossary(lang),...nameGlossary(lang),...reviewedUI(lang),...runtimePhrases(lang),...sourceLabels(lang),...projectStates(lang),...voiceGlossary(lang),'Senior Software Engineer &':labels[0],'Technical Lead':labels[1],'Explore the world I build in.':labels[2],...(lang==='fa'?{...faCorrections,...faReviewed}:{}),...academicGlossary(lang)};
 }
 function refreshIndex(){
  reviewed=glossary();folded=new Map();reviewedFolded=new Map();

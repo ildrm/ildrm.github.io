@@ -24,3 +24,7 @@ The game HUD's **Character** menu or **Settings → Character → Choose charact
 
 When updating a deployed GitHub repository, remove the obsolete `locales/*.json` language packs (including `he.json`) and the old translation script, then copy in the new files. Do not delete unrelated user assets or CV/FAQ files.
 
+
+## TinyASR voice input
+
+No additional server or build step is required. Keep the bundled `vendor/tinyasr/` folder and `chat-voice-*.js/.mjs`, `tinyasr-engine.mjs` and `voice-language.mjs` files. GitHub Pages HTTPS is required for microphone access. The spoken-language model (~34–42 MB including runtime assets) is loaded only after consent. Chat still requires separate Qwen consent. See README for details.

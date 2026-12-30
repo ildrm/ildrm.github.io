@@ -64,3 +64,33 @@ To switch the game avatar, use **Character** in the game HUD or **Settings → C
 
 ## Owner name localization
 The canonical name mapping is maintained in `dist/person-name.mjs` (or `person-name.mjs` in the GitHub Pages package). Persian and Arabic display the owner's exact spelling, شاهین ایلدرمی; other scripts use proposed phonetic transliterations. Latin-script locales retain Shahin Ilderemi, except Turkish (Şahin İlderemi). The homepage, navigation titles, loading screen, profile copy and 3D labels use the same mapping. The logo, English identity, URLs, repository names and visitor chat text are unchanged. Run `node tests/person-name.mjs` to validate the mapping.
+
+## Local voice dictation (TinyASR)
+
+The Chat page has an independent microphone control. On opening it, the visitor selects
+one spoken language (all 20 site languages are supported) and sees an estimated
+first-download size. Only after clicking **Download voice model** does a worker fetch
+the pinned TinyASR v10 runtime, Silero voice activity detector and selected INT4 language
+pack (approximately 34–42 MB in total). No speech model is downloaded on initial page
+load. Successfully initialized compressed weights may be cached locally; the dialog
+can clear that cache. Changing to a different pack requires explicit confirmation.
+
+After the model initializes, **Start recording** separately requests microphone
+permission. **Stop and transcribe** (or the 60-second recording limit) releases the
+microphone, resamples captured mono audio to 16 kHz, and transcribes locally in a
+dedicated Web Worker using TinyASR's full-context file decoder with beam size 4.
+Only the editable transcript is appended to the existing draft, never auto-sent.
+The existing Qwen download consent still controls whether that draft can be sent.
+Closing the dialog cancels active work; recording data is not persisted or uploaded.
+This requires a secure origin (HTTPS or localhost), WebAssembly, AudioWorklet and
+a modern browser. Speech language is explicitly selected rather than detected
+automatically. Recognition accuracy and speed depend on language, audio and device.
+
+Sources: [TinyASR runtime](https://github.com/dkaraush/tinyasr),
+[Persian Lab](https://github.com/ildrm/TinyASR-Persian-Lab), and
+[Telegram TinyASR model card](https://huggingface.co/TelegramMessenger/TinyASR).
+See `vendor/tinyasr/NOTICE.md` in the static assets for pinned revisions and licenses.
+Offline UI translations are bundled; no online speech or translation API is invoked.
+Run `node tests/chat-voice.mjs` to verify the voice mappings, translations, audio utilities,
+and bundled WASM. An optional `TINYASR_TEST_DIR` with the pinned compressed model files
+and 16 kHz float32 test speech runs actual local inference as well.

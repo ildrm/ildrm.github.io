@@ -200,19 +200,19 @@ export const portfolio = {
   "education": [
     {
       "date": "2016 – 2022",
-      "title": "M.S. Software Engineering",
+      "title": "Master of Science in Software Engineering",
       "org": "Islamic Azad University of Mashhad",
       "details": "Research in graph problems in social networks, decision-support systems, and search-engine content indexing; developed a method for generating backend APIs from drag-and-drop modeled entities."
     },
     {
       "date": "2009 – 2012",
-      "title": "B.S. Computer Hardware Engineering",
+      "title": "Bachelor of Science in Computer Hardware Engineering",
       "org": "Khorasan Institution of Higher Education",
       "details": ""
     },
     {
       "date": "2007 – 2009",
-      "title": "A.S. Computer Hardware",
+      "title": "Associate of Science in Computer Hardware",
       "org": "Khorasan Institution of Higher Education",
       "details": ""
     }
