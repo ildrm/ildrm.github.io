@@ -5,12 +5,12 @@ A static multipage Three.js portfolio structured as a third-person exploration g
 The game has an original 3D floor plan, modeled avatar, scene-specific destinations, collision-aware movement and object inspection. All links, repository data, professional records, and contact actions remain tied to the relevant exhibits. The complete searchable repository archive, career history, education and publications are available in the room directories.
 
 ## Hosting
-Deploy the contents of `dist/` on a static hosting service or GitHub Pages; keep the existing custom domain configuration. No package install or build step is required. Serve over HTTP rather than opening a file:// URL directly.
+Deploy the contents of this folder at the GitHub Pages root. Keep the existing custom domain configuration. No package install or build step is required. Serve over HTTP rather than opening a file:// URL directly.
 
-The vendored Three.js modules and their MIT license are located under `dist/vendor/`. WebGL 2 is the primary renderer; when unavailable, a CPU canvas renderer renders the same 3D scene, camera and hit testing at reduced visual fidelity.
+The vendored Three.js modules and their MIT license are located under `vendor/`. WebGL 2 is the primary renderer; when unavailable, a CPU canvas renderer renders the same 3D scene, camera and hit testing at reduced visual fidelity.
 
 ## Dynamic Project Foundry
-The public GitHub API is paginated on room entry; only public, non-fork repositories owned by `ildrm` are included. Exclusions are adjustable in `dist/project-catalog.js`. The catalogue caches for 15 minutes per browser session; Refresh from GitHub fetches immediately. A verified public snapshot (154 originals on 2026-12-29) is used if GitHub is unreachable. If a previously public repository becomes private, a successful sync removes it; the historic fallback must be updated as well. No credentials are embedded.
+The public GitHub API is paginated on room entry; only public, non-fork repositories owned by `ildrm` are included. Exclusions are adjustable in `project-catalog.js`. The catalogue caches for 15 minutes per browser session; Refresh from GitHub fetches immediately. A verified public snapshot (154 originals on 2026-12-29) is used if GitHub is unreachable. If a previously public repository becomes private, a successful sync removes it; the historic fallback must be updated as well. No credentials are embedded.
 
 Eight color-coded sectors and procedural model templates give every eligible project a physical exhibit, an orbiting name sign, a repository link, and an illuminated proximity inspection. Local geometry is lazy-loaded; the whole-room map and searchable directory cover all projects. Distant visits use fast travel followed by a walking approach. WebGL uses actual ambient/directional dimming and a spotlight; the CPU fallback approximates the effect.
 
@@ -63,4 +63,50 @@ The locale packs are bundled static translations with context-reviewed UI, techn
 To switch the game avatar, use **Character** in the game HUD or **Settings → Character → Choose character**. Nexus Scout, Atlas Guardian and Pulse Engineer have distinct 3D silhouettes, equipment and palettes. The selection is saved on the device; navigation, game controls and exhibit interactions are unchanged.
 
 ## Owner name localization
-The canonical name mapping is maintained in `dist/person-name.mjs` (or `person-name.mjs` in the GitHub Pages package). Persian and Arabic display the owner's exact spelling, شاهین ایلدرمی; other scripts use proposed phonetic transliterations. Latin-script locales retain Shahin Ilderemi, except Turkish (Şahin İlderemi). The homepage, navigation titles, loading screen, profile copy and 3D labels use the same mapping. The logo, English identity, URLs, repository names and visitor chat text are unchanged. Run `node tests/person-name.mjs` to validate the mapping.
+The canonical name mapping is maintained in `person-name.mjs` (or `person-name.mjs` in the GitHub Pages package). Persian and Arabic display the owner's exact spelling, شاهین ایلدرمی; other scripts use proposed phonetic transliterations. Latin-script locales retain Shahin Ilderemi, except Turkish (Şahin İlderemi). The homepage, navigation titles, loading screen, profile copy and 3D labels use the same mapping. The logo, English identity, URLs, repository names and visitor chat text are unchanged. Run `node tests/person-name.mjs` to validate the mapping.
+
+## Local voice dictation (TinyASR)
+
+The Chat page has an independent microphone control. On opening it, the visitor selects
+one spoken language (all 20 site languages are supported) and sees an estimated
+first-download size. Only after clicking **Download voice model** does a worker fetch
+the pinned TinyASR v10 runtime, Silero voice activity detector and selected INT4 language
+pack (approximately 34–42 MB in total). No speech model is downloaded on initial page
+load. Successfully initialized compressed weights may be cached locally; the dialog
+can clear that cache. Changing to a different pack requires explicit confirmation.
+
+After the model initializes, **Start recording** separately requests microphone
+permission. **Stop and transcribe** (or the 60-second recording limit) releases the
+microphone, resamples captured mono audio to 16 kHz, and transcribes locally in a
+dedicated Web Worker using TinyASR's full-context file decoder with beam size 4.
+Only the editable transcript is appended to the existing draft, never auto-sent.
+The existing Qwen download consent still controls whether that draft can be sent.
+Closing the dialog cancels active work; recording data is not persisted or uploaded.
+This requires a secure origin (HTTPS or localhost), WebAssembly, AudioWorklet and
+a modern browser. Speech language is explicitly selected rather than detected
+automatically. Recognition accuracy and speed depend on language, audio and device.
+
+Sources: [TinyASR runtime](https://github.com/dkaraush/tinyasr),
+[Persian Lab](https://github.com/ildrm/TinyASR-Persian-Lab), and
+[Telegram TinyASR model card](https://huggingface.co/TelegramMessenger/TinyASR).
+See `vendor/tinyasr/NOTICE.md` in the static assets for pinned revisions and licenses.
+Offline UI translations are bundled; no online speech or translation API is invoked.
+Run `node tests/chat-voice.mjs` to verify the voice mappings, translations, audio utilities,
+and bundled WASM. An optional `TINYASR_TEST_DIR` with the pinned compressed model files
+and 16 kHz float32 test speech runs actual local inference as well.
+
+### Resume downloads and avatar workshop
+
+All 20 supported locales have standalone PDF downloads in `resumes/`. The English CV is unchanged. The Persian edition uses embedded Estedad, separate technical text runs and right-to-left page order. Arabic and Urdu also use right-to-left reading order. The localized editions cover all 16 roles, education, technical skills, projects, writing, separate forks and charts. They condense some descriptions and retain original publication titles alongside translations. Counts reflect the January 1, 2027 CV snapshot of 158 original public repositories and 66 forks. No translation service is required.
+
+Open **Character → Customize** to preview any character. Drag the preview or focus it and press the left and right arrow keys to rotate. **Apply and select** saves the settings on this device. The seven choices use the actual game meshes in their cards and previews. Reduced motion disables the workshop's automatic rotation and demonstration.
+
+### Character structure and movement
+
+- `characters.mjs` validates appearance settings. `game-world.js` builds the Scout. `avatar-models.mjs` assembles the Guardian, drone, humans and vehicle components. The coordinate system uses positive Y for height and negative Z for forward travel.
+- `rig-motion.mjs` defines each model's rest dimensions and speeds. The pelvis supports two hip → knee → ankle chains. Each walking cycle advances by distance divided by scaled stride. Stance occupies 60% of a walking cycle and 38% of a running cycle. During stance, the ankle moves backward relative to the pelvis at the speed of travel. The leg solver maintains the target ankle height, selects forward knee flexion and counter-rotates the foot. Arms alternate with the opposite leg. Footstep events follow stance changes.
+- `coachwork.mjs` builds original game-scale interpretations of a Kawasaki Ninja ZX-10R and Bugatti Chiron with occupants. The shell, glass, suspension, front steering pivots and spinning wheels are separate. Wheel rotation uses the rolling radius and signed distance. Steering, reverse, banking and braking are assisted for the narrow rooms. This is an arcade driving system with low-speed steering assistance.
+- `avatar-preview.js` shares one secondary graphics context across the chooser and editor. On devices without WebGL, `rig-raster.mjs` uses a depth buffer for the visible character rectangle to resolve intersecting parts.
+- Run `node tests/rig-motion.mjs` using Node.js 24 to check both gaits, all seven rigs and direct waypoint approaches at multiple frame rates. The waypoint test uses open space. Run `node tests/avatar-resume.mjs` to check the customization fields and download routes.
+
+All 13 static HTML pages have canonical metadata, structured data, Open Graph, Twitter metadata and sitemap entries for the GitHub Pages domain. Static PDFs are not loaded until requested.

@@ -1,3 +1,7 @@
+import {syncResumeLinks} from './resume-links.mjs';
+import {avatarGlossary} from './avatar-language.mjs';
+import {academicGlossary} from './academic-language.mjs';
+import {voiceGlossary} from './voice-language.mjs';
 import {projectStates} from './project-states.mjs';
 import {sourceLabels} from './source-labels.mjs';
 import {runtimePhrases} from './runtime-phrases.mjs';
@@ -90,7 +94,7 @@ const faCorrections={
 };
 function glossary(){
  const labels=primaryRoles[lang]||primaryRoles.en;
- return {...reviewedGlossary(lang),...technicalGlossary(lang),...nameGlossary(lang),...reviewedUI(lang),...runtimePhrases(lang),...sourceLabels(lang),...projectStates(lang),'Senior Software Engineer &':labels[0],'Technical Lead':labels[1],'Explore the world I build in.':labels[2],...(lang==='fa'?{...faCorrections,...faReviewed}:{})};
+ return {...reviewedGlossary(lang),...technicalGlossary(lang),...nameGlossary(lang),...reviewedUI(lang),...runtimePhrases(lang),...sourceLabels(lang),...projectStates(lang),...voiceGlossary(lang),'Senior Software Engineer &':labels[0],'Technical Lead':labels[1],'Explore the world I build in.':labels[2],...(lang==='fa'?{...faCorrections,...faReviewed}:{}),...academicGlossary(lang),...avatarGlossary(lang)};
 }
 function refreshIndex(){
  reviewed=glossary();folded=new Map();reviewedFolded=new Map();
@@ -143,7 +147,7 @@ function persist(){storage.write(KEY,{lang,theme})}
 function fire(name){window.dispatchEvent(new CustomEvent(name,{detail:{lang,theme}}));}
 function updateRoot(){
  const l=currentLanguage(),root=document.documentElement;
- root.lang=l.code;root.dir=l.dir;root.dataset.language=l.code;root.dataset.theme=theme;
+ syncResumeLinks(l.code);root.lang=l.code;root.dir=l.dir;root.dataset.language=l.code;root.dataset.theme=theme;
  root.style.setProperty('--locale-font',`"${l.font}"`);
  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='light'?'#eef3f6':'#11181e';
 }

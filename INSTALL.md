@@ -20,7 +20,11 @@ Deploy chat-format.mjs, vendor/marked.esm.mjs, and vendor/MARKED-LICENSE.md toge
 ## Theme, language and upgraded game
 Deploy all files in this package, including the static locale modules, shared preferences, UI glossaries and avatar presets. The site supports 20 languages, with Bengali replacing Hebrew. Persian, Arabic and Urdu display right to left; Persian uses Estedad. All translations ship with the site; there is no Google or other external translation API. The currently selected dictionary is imported directly from the site. New repositories continue to appear dynamically; new descriptions without prepared translations link to the original GitHub source. Existing project dossiers have bundled localized text. Technical names, source-code and raw README material are preserved. To update translations, edit the static locale modules or compile locally prepared JSON with the offline script. Run `python scripts/localize.py` and `node tests/localization.mjs`.
 
-The game HUD's **Character** menu or **Settings → Character → Choose character** selects an original avatar from three models (Nexus Scout, Atlas Guardian, Pulse Engineer); selection persists on the device and across rooms. All previous controls are retained.
+Open **Character → Customize** to rotate and edit any of seven models, then select **Apply and select**. Each appearance is saved locally. The résumé link after Chat and the in-game profile both use the active language. Keep all 20 PDF files in the resumes folder.
 
 When updating a deployed GitHub repository, remove the obsolete `locales/*.json` language packs (including `he.json`) and the old translation script, then copy in the new files. Do not delete unrelated user assets or CV/FAQ files.
 
+
+## TinyASR voice input
+
+No additional server or build step is required. Keep the bundled `vendor/tinyasr/` folder and `chat-voice-*.js/.mjs`, `tinyasr-engine.mjs` and `voice-language.mjs` files. GitHub Pages HTTPS is required for microphone access. The spoken-language model (~34–42 MB including runtime assets) is loaded only after consent. Chat still requires separate Qwen consent. See README for details.

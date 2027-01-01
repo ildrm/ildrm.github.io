@@ -1,11 +1,14 @@
-import {CHARACTERS,characterFor} from './characters.mjs';
-import {tr} from './preferences.mjs';
+import {closePreview,thumbnails,editPreview} from './avatar-preview.js';
+import {CHARACTERS,characterFor,characterConfig,characterFields,FIELDS,COLOR_FIELDS,HAIR,BUILDS} from './characters.mjs';
+import {tr,currentLanguage} from './preferences.mjs';
+import {resumeLink} from './resume-links.mjs';
 // Game systems live independently of the Three.js scene. No backend or tracking is required.
 import {sound} from './audio-engine.js';
 import {levels} from './game-data.js';
 import {portfolio} from './data.js';
 const E=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
-const storage='nexus-field-log-v1';let state={rooms:[],objects:[],tech:[],mode:'explore',quality:'balanced',character:'scout',secret:false};try{Object.assign(state,JSON.parse(localStorage.getItem(storage)||'{}'))}catch{}
+const storage='nexus-field-log-v1';let state={rooms:[],objects:[],tech:[],mode:'explore',quality:'balanced',character:'scout',customizations:{},secret:false};try{Object.assign(state,JSON.parse(localStorage.getItem(storage)||'{}'))}catch{}
+if(!state.customizations||typeof state.customizations!=='object'||Array.isArray(state.customizations))state.customizations={};
 const save=()=>{try{localStorage.setItem(storage,JSON.stringify(state))}catch{}};
 const btn=(text,fn,cls='button-link secondary-link')=>{const b=E('button',text,cls);b.type='button';b.onclick=fn;return b};
 const select=(choices,value,fn,label)=>{const s=E('select');s.setAttribute('aria-label',label);for(const [k,title] of choices){const o=E('option',title);o.value=k;s.append(o)}s.value=value;s.onchange=()=>fn(s.value);return s};
@@ -17,8 +20,8 @@ export function markRoom(id){if(!state.rooms.includes(id)){state.rooms.push(id);
 export function markObject(room,node){const id=room+':'+node.id;if(!state.objects.includes(id)){const before=state.tech.length;state.objects.push(id);for(const t of node.tags||[])if(!state.tech.includes(t)&&!/^Public|^Archived|^https?:|@|^\+98/.test(t))state.tech.push(t);if(node.id==='prototype-terminal')state.secret=true;save();updateBadge();if(state.tech.length>before)toast('Field log updated · '+(state.tech.length-before)+' technologies');else if(state.secret&&node.id==='prototype-terminal')toast('Hidden signal discovered');}}
 function updateBadge(){if(modeBadge)modeBadge.textContent=state.rooms.length+'/'+Object.keys(levels).length+' districts · '+state.objects.length+' inspected';}
 const roomLink=id=>btn(levels[id].title,()=>{hide();api.travel(id)});
-function show(title,...content){if(dialog.hidden)previousFocus=document.activeElement;heading.textContent=title;body.replaceChildren(...content);dialog.hidden=false;api.lock(true);dialog.querySelector('button').focus()}
-function hide(){if(dialog.hidden)return;dialog.hidden=true;api.lock(false);previousFocus?.focus({preventScroll:true})}
+function show(title,...content){closePreview();if(dialog.hidden)previousFocus=document.activeElement;heading.textContent=title;body.replaceChildren(...content);body.scrollTop=0;dialog.querySelector('.extra-inner').scrollTop=0;dialog.hidden=false;api.lock(true);dialog.querySelector('button').focus()}
+function hide(){closePreview();if(dialog.hidden)return;dialog.hidden=true;api.lock(false);previousFocus?.focus({preventScroll:true})}
 function settings(){const controls=[];
  const toggle=E('input');toggle.type='checkbox';toggle.checked=sound.config.enabled;toggle.onchange=()=>{sound.enable(toggle.checked);sound.select()};
  controls.push(labeled('Enable game audio',toggle));
@@ -32,24 +35,39 @@ function settings(){const controls=[];
  const note=E('p','Camera controls are optional. Left hand moves; right hand controls the camera or scrolls open details. Thumb + index selects; thumb + middle closes details or returns to the concourse. Hold briefly and release before repeating. Swap hands if needed. Video stays in your browser. Arrow keys, WASD and touch remain available.','helper');
  show('Game settings',...controls,snap,E('h3','Two-hand camera controls (experimental)'),camera,note,btn('Stop camera',()=>{hand?.stop();settings()}));
 }
-function characters(){
- const grid=E('div',null,'character-options');
- for(const c of CHARACTERS){
-  const current=characterFor(state.character).id===c.id;
-  const card=E('article',null,'character-card'+(current?' current':''));
-  const art=E('div',null,'character-preview');art.setAttribute('aria-hidden','true');art.style.setProperty('--armor',c.plate);art.style.setProperty('--accent',c.accent);art.style.setProperty('--suit',c.suit);art.style.setProperty('--width',String(c.width));art.style.setProperty('--height',String(c.height));
-  for(const part of ['helmet','visor','torso','backpack','shoulder-left','shoulder-right','leg-left','leg-right'])art.append(E('span',null,part));
-  const name=E('h3',c.name);const description=E('p',c.description);
-  const button=btn(current?'Currently selected':'Select character',()=>{state.character=c.id;save();api.character(c.id);hide();toast('Character selected')},'button-link'+(current?' secondary-link':''));
-  button.disabled=current;card.append(art,name,description,button);grid.append(card);
+function chooseCharacter(id,config=state.customizations[id]){state.character=id;api.character(id,characterConfig(id,config));save()}
+function customize(c){
+ const draft=characterConfig(c.id,state.customizations[c.id]);const form=E('div',null,'avatar-fields');
+ for(const key of characterFields(c.id)){
+  let input;
+  if(COLOR_FIELDS.includes(key)){input=E('input');input.type='color';input.value=draft[key];input.oninput=()=>draft[key]=input.value;}
+  else if(key==='hair'||key==='build'){const values=key==='hair'?HAIR:BUILDS;input=select(values.map(x=>[x,x[0].toUpperCase()+x.slice(1)]),draft[key],v=>draft[key]=v,FIELDS[key])}
+  else{input=E('input');input.type='range';input.min=key==='stature'?'145':'45';input.max=key==='stature'?'205':'120';input.step='1';input.value=draft[key];const value=E('output',String(draft[key]));input.oninput=()=>{draft[key]=Number(input.value);value.textContent=input.value};form.append(labeled(FIELDS[key],input,value));continue}
+  form.append(labeled(FIELDS[key],input));
  }
- show('Character selection',E('p','The character can be changed any time. Your selected character is saved on this device.'),grid);
+ const controls=E('div',null,'avatar-actions');controls.append(btn('Apply and select',()=>{state.customizations[c.id]=characterConfig(c.id,draft);chooseCharacter(c.id,state.customizations[c.id]);hide();toast('Character selected')}),btn('Reset appearance',()=>{delete state.customizations[c.id];if(state.character===c.id)chooseCharacter(c.id);save();customize(c)}),btn('Back to characters',characters));
+ const view=E('canvas',null,'avatar-live');view.tabIndex=0;view.setAttribute('aria-label',c.name);
+ const layout=E('div',null,'avatar-workshop'),stage=E('div',null,'avatar-stage');
+ stage.append(E('h3',c.name),view,E('p','Drag to rotate','helper'));layout.append(stage,form);
+ show('Customize character',layout,controls);editPreview(view,form,draft);
+}
+function characters(){
+ const grid=E('div',null,'character-options'),stills=[];
+ for(const c of CHARACTERS){
+  const config=characterConfig(c.id,state.customizations[c.id]),current=characterFor(state.character).id===c.id;
+  const card=E('article',null,'character-card'+(current?' current':''));
+  const art=E('canvas',null,'model-thumbnail');art.setAttribute('aria-hidden','true');stills.push([art,config]);
+  const name=E('h3',c.name);const description=E('p',c.description);
+  const button=btn(current?'Currently selected':'Select character',()=>{chooseCharacter(c.id);hide();toast('Character selected')},'button-link'+(current?' secondary-link':''));button.disabled=current;
+  card.append(art,name,description,button,btn('Customize',()=>customize(c)));grid.append(card);
+ }
+ show('Character selection',E('p','The character can be changed any time. Your selected character is saved on this device.'),grid);thumbnails(stills);
 }
 function travel(){const grid=E('div',null,'extra-grid');grid.append(...Object.keys(levels).map(roomLink));show('District map',E('p','Travel directly to any district, or use the portals in the concourse.'),grid)}
 function journal(){const box=E('div',null,'extra-grid');for(const [title,description,done] of missions){const c=E('article',null,'record');c.append(E('strong',(done()?'✓ ':'○ ')+title),E('p',description));box.append(c)}const tech=E('div',null,'tags');for(const t of state.tech)tech.append(E('span',t));const tree=E('div',null,'skill-tree');for(const skill of levels.skills.nodes){const related=skill.tags.filter(t=>state.tech.includes(t));const c=E('article',null,'record skill-branch');c.append(E('strong',skill.title),E('small',related.length+'/'+skill.tags.length+' collected'));const meter=E('progress');meter.max=skill.tags.length;meter.value=related.length;meter.setAttribute('aria-label',skill.title+' technology discovery');c.append(meter,btn('Explore capability',()=>{hide();api.visit('skills',skill.id)}));tree.append(c)}show('Field log',E('p',state.rooms.length+' districts discovered · '+state.objects.length+' exhibits inspected · '+state.tech.length+' technologies collected'),E('h3','Achievements'),box,E('h3','Skill tree'),tree,E('h3','Technology inventory'),tech,state.tech.length?E('p','Technology terms are collected as you inspect relevant exhibits.','helper'):E('p','Inspect objects to build your inventory.'),btn('Reset progress',()=>{state.rooms=[];state.objects=[];state.tech=[];state.secret=false;save();markRoom(api.current());journal();updateBadge()}))}
 function tour(){const steps=[['home','profile','Meet Shahin Ilderemi'],['skills','backend','Engineering background'],['projects',null,'Explore the project foundry'],['devops','delivery','Delivery operations'],['data','analytics','Data engineering'],['ai','retrieval','Applied AI'],['experience','current','Professional experience'],['contact','email','Connect']];const list=E('div',null,'tour-list');for(const [id,node,label] of steps){list.append(btn((state.rooms.includes(id)?'✓ ':'')+label,()=>{hide();api.visit(id,node)},'button-link secondary-link'))}show('Guided tour',E('p','Follow this suggested route through the district. Skip, revisit or explore freely at any time.'),list)}
 function modes(){const row=E('div',null,'tour-list');for(const [k,title,desc] of [['explore','Free exploration','Walk, discover and inspect anything.'],['recruiter','Recruiter view','Fast access to CV, experience and contact.'],['developer','Developer view','Quick access to projects and technical spaces.'],['tour','Guided tour','A recommended eight-stop route.']]){const c=E('article',null,'record');c.append(E('h3',title),E('p',desc),btn(state.mode===k?'Selected · open':'Choose mode',()=>{state.mode=k;save();if(k==='tour')tour();else if(k==='recruiter')recruiter();else if(k==='developer')developer();else hide()}));row.append(c)}const link=E('a','Classic portfolio','button-link');link.href='portfolio.html';show('Choose how to explore',row,link)}
-function recruiter(){const portrait=E('img');portrait.src='assets/shahin-portrait.webp';portrait.alt='Portrait of Shahin Ilderemi';portrait.className='profile-photo';const cv=E('a','Open CV','button-link');cv.href='https://ildrm.com/cv';cv.target='_blank';cv.rel='noopener';const page=E('a','Read classic portfolio','button-link secondary-link');page.href='portfolio.html';show('Recruiter view',portrait,E('h3','Shahin Ilderemi'),E('p','Senior software engineer and technical lead. Backend, full-stack development, data engineering, integrations and DevOps. Open to remote work.'),cv,page,roomLink('experience'),roomLink('skills'),roomLink('contact'))}
+function recruiter(){const portrait=E('img');portrait.src='assets/shahin-portrait.webp';portrait.alt='Portrait of Shahin Ilderemi';portrait.className='profile-photo';const cv=resumeLink(currentLanguage().code);const page=E('a','Read classic portfolio','button-link secondary-link');page.href='portfolio.html';show('Recruiter view',portrait,E('h3','Shahin Ilderemi'),E('p','Senior software engineer and technical lead. Backend, full-stack development, data engineering, integrations and DevOps. Open to remote work.'),cv,page,roomLink('experience'),roomLink('skills'),roomLink('contact'))}
 function developer(){show('Developer view',E('p','Jump to technical demonstrations and original public projects.'),...['projects','architecture','devops','data','ai','innovation'].map(roomLink))}
 function guide(){const input=E('input');input.type='search';input.placeholder='Ask about Docker, RAG, work experience…';input.setAttribute('aria-label','Ask portfolio guide');const result=E('div',null,'guide-results');let ticket=0;async function search(){const n=++ticket,q=input.value.trim().toLowerCase(),tokens=q.match(/[\p{L}\p{N}+#.-]+/gu)||[];if(!tokens.length){result.textContent='Enter a technology or professional topic.';return}result.textContent='Searching portfolio…';await api.prepare();if(n!==ticket)return;const candidates=[];for(const [room,r] of Object.entries(levels)){if(room==='home')continue;for(const item of r.nodes){const hay=(item.title+' '+item.description+' '+tr(item.title)+' '+tr(item.description)+' '+(item.tags||[]).join(' ')).toLowerCase();const score=tokens.reduce((a,t)=>a+(hay.includes(t)?1:0)+(item.title.toLowerCase().includes(t)?2:0),0);if(score)candidates.push({room,item,score})}}candidates.sort((a,b)=>b.score-a.score);result.replaceChildren();if(/hire|remote|contact|email|phone|linkedin|cv/.test(q)){const c=E('article',null,'record');c.append(E('p','Shahin is open to remote professional opportunities. Contact details and professional history are available below.'),roomLink('contact'),roomLink('experience'));result.append(c)}for(const {room,item} of candidates.slice(0,6)){const c=E('article',null,'record');c.append(E('h3',item.title),E('p',item.description),btn('Visit '+levels[room].short,()=>{hide();api.visit(room,item.id)}));result.append(c)}if(!result.children.length)result.textContent='No matching portfolio records. Try a specific technology, project or professional topic.'}
 input.onkeydown=e=>{if(e.key==='Enter')search()};show('Portfolio guide',E('p','Local search over Shahin’s portfolio and public project descriptions. Answers link to real exhibits; no external AI service or personal data is sent.'),input,btn('Search',search,'button-link'),result)}
@@ -58,5 +76,5 @@ export function installExtras(callbacks){api=callbacks;dialog=E('section',null,'
  modeBadge=E('span',null,'field-progress');document.querySelector('.status-footer').append(modeBadge);updateBadge();
  const to=E('div',null,'field-toast');to.id='field-toast';to.hidden=true;to.setAttribute('role','status');document.querySelector('#game').append(to);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.hidden){e.stopImmediatePropagation();hide()}else if(e.key==='Tab'&&!dialog.hidden){const f=[...dialog.querySelectorAll('button,input,select,a[href]')].filter(x=>!x.disabled);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0]?.focus()}}},true);document.addEventListener('click',e=>{if(e.target.closest('button,a'))sound.select()},true);
- api.quality(state.quality);api.character(characterFor(state.character).id);document.body.dataset.character=characterFor(state.character).id;markRoom(api.current());if(state.mode==='tour')toast('Guided tour available in Modes');
+ api.quality(state.quality);api.character(characterFor(state.character).id,characterConfig(state.character,state.customizations[state.character]));document.body.dataset.character=characterFor(state.character).id;markRoom(api.current());if(state.mode==='tour')toast('Guided tour available in Modes');
 }

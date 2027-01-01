@@ -74,3 +74,34 @@ html.chat-document,body.chat-page{height:auto;min-height:100%;overflow:auto}
 .weather-report .weather-temperature{font:500 36px/1.3 var(--font);color:#ffc49c}
 .weather-report p{margin:6px 0}
 @media(max-width:680px){.terminal-actions{flex-wrap:wrap;justify-content:flex-end;max-width:52%}.response-controls{flex-wrap:wrap}.weather-dialog{padding:18px}.weather-search{flex-wrap:wrap}.weather-search button{width:100%}}
+
+/* Local TinyASR dictation; same terminal design, keyboard-accessible modal. */
+.voice-button{display:grid;place-items:center;width:47px;height:47px;min-width:47px;padding:0;flex:none;color:#ffc49c}
+.voice-button svg{width:23px;height:23px}.voice-button:disabled{opacity:.45;cursor:not-allowed}
+.voice-dialog{width:min(92vw,510px);max-height:86dvh;overflow:auto;background:#111e28;color:#e1edf5;border:1px solid #687e9170;border-radius:13px;padding:24px;box-shadow:0 20px 70px #000b}
+.voice-dialog::backdrop{background:#070e15b8;backdrop-filter:blur(4px)}
+.voice-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.voice-header h3{margin:0;font-size:24px}.voice-engine{font-size:13px;color:#edb48a;margin:4px 0 0}
+.voice-description,.voice-detail{color:#bdcbd5;font-size:14px;line-height:1.55;margin:10px 0}
+.voice-dialog label{display:block;margin:16px 0 7px;font-size:14px;font-weight:600}
+.voice-dialog select{width:100%;min-height:43px;padding:9px 12px;background:#08121b;color:#e2edf4;border:1px solid #859bac66;border-radius:7px;font:inherit}
+.voice-estimate{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:12px 0;color:#a9bdca;font-size:14px}
+.voice-estimate strong{color:#ffca9e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.voice-status-box{border:1px solid #647c8b66;background:#0b141d;padding:13px;border-radius:8px;margin:15px 0}
+.voice-status-box p{margin:0;font-size:14px;line-height:1.55}
+.voice-status-box progress{display:block;width:100%;height:7px;margin:11px 0 4px;accent-color:#ffa66b}
+.voice-recording{display:flex;align-items:center;gap:12px;font-size:14px;font-variant-numeric:tabular-nums}
+.voice-recording meter{flex:1;height:12px;min-width:0;margin-top:8px;accent-color:#f79b66}
+#voice-timer:not([hidden]){margin-top:8px;color:#ffbb95}
+.voice-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.voice-actions button{min-height:42px;font-size:14px}
+.voice-actions .voice-stop{background:#b43a33;border-color:#e86653;color:white}
+.voice-dialog[data-phase=recording] .voice-status-box{border-color:#e86653}
+.voice-detail{overflow-wrap:anywhere;font-size:12px!important;margin-top:8px!important;color:#f7b990}
+.voice-citation{font-size:13px;margin:12px 0 0}.voice-citation a{color:#f4bd92;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme=light] .voice-dialog{background:#f6fafb;color:#1c3442;border-color:#92a9b8;box-shadow:0 12px 36px #304d632e}
+:root[data-theme=light] .voice-dialog :is(.voice-description,.voice-estimate,.voice-detail){color:#43606f}
+:root[data-theme=light] .voice-dialog :is(.voice-engine,.voice-estimate strong,.voice-citation a){color:#98461c}
+:root[data-theme=light] .voice-dialog select{background:#f3f7fa;color:#214050;border-color:#a9bdc8}
+:root[data-theme=light] .voice-status-box{background:#e5eef3;color:#183b4c;border-color:#aabdc7}
+@media(max-width:680px){.voice-dialog{padding:18px}.voice-button{width:43px;min-width:43px;height:47px}.voice-actions button{flex:1 1 auto}}

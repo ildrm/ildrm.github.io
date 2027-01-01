@@ -5,3 +5,14 @@
 nav a.classic-brand{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;color:#f3f5f4}
 .classic-brand img{display:block;flex:0 0 auto;width:34px;height:34px;object-fit:contain}
 @media(max-width:680px){.classic-brand img{width:28px;height:28px}}
+
+/* Academic credentials and published works are independent, responsive sections. */
+.academic-section{scroll-margin-top:clamp(135px,18vh,205px)}
+.academic-list,.publication-list{display:grid;grid-template-columns:1fr;gap:12px}
+.academic-record,.publication-record{min-width:0;padding:20px 22px;border-inline-start:3px solid var(--amber);overflow-wrap:break-word}
+.academic-record h3,.publication-record h3{font-size:clamp(18px,2vw,21px);line-height:1.55;letter-spacing:normal}
+.academic-record .academic-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin:6px 0 0}
+.academic-meta bdi{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.9rem;opacity:.86}
+.academic-record p:last-child{margin-bottom:0}
+.publication-record h3{margin:0}
+@media(max-width:680px){.academic-section{scroll-margin-top:190px}.academic-record,.publication-record{padding:15px 16px}.academic-record .academic-meta{gap:4px 14px}}
