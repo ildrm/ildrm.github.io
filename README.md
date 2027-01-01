@@ -63,7 +63,7 @@ The locale packs are bundled static translations with context-reviewed UI, techn
 To switch the game avatar, use **Character** in the game HUD or **Settings → Character → Choose character**. Nexus Scout, Atlas Guardian and Pulse Engineer have distinct 3D silhouettes, equipment and palettes. The selection is saved on the device; navigation, game controls and exhibit interactions are unchanged.
 
 ## Owner name localization
-The canonical name mapping is maintained in `person-name.mjs` (or `person-name.mjs` in the GitHub Pages package). Persian and Arabic display the owner's exact spelling, شاهین ایلدرمی; other scripts use proposed phonetic transliterations. Latin-script locales retain Shahin Ilderemi, except Turkish (Şahin İlderemi). The homepage, navigation titles, loading screen, profile copy and 3D labels use the same mapping. The logo, English identity, URLs, repository names and visitor chat text are unchanged. Run `node tests/person-name.mjs` to validate the mapping.
+The canonical name mapping is maintained in `person-name.mjs`. Persian and Arabic display the owner's exact spelling, شاهین ایلدرمی; other scripts use proposed phonetic transliterations. Latin-script locales retain Shahin Ilderemi, except Turkish (Şahin İlderemi). The homepage, navigation titles, loading screen, profile copy and 3D labels use the same mapping. The logo, English identity, URLs, repository names and visitor chat text are unchanged. Run `node tests/person-name.mjs` to validate the mapping.
 
 ## Local voice dictation (TinyASR)
 
